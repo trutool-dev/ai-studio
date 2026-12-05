@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Generador de circuitos slot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titillium+Web:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: taller de maqueta, preciso y con ganas de correr.
+   IDEA: la hoja de trazados que viene en la caja del set, pero que se dibuja con tus piezas.
+   PICTURE: el plano a escala del circuito sobre el tablero de madera, con carriles y pianos.
+   COLOUR and TYPE: asfalto, madera de tablero y rojo de carreras; Titillium Web + Barlow.
+   LAYOUT: panel de inventario a la izquierda, plano grande a la derecha, galería y lista de montaje debajo. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121416);--ink:light-dark(#17191c,#ecebe7);--mut:light-dark(#5d6168,#a3a7ad);--line:light-dark(#dedbd4,#2c3035);--panel:light-dark(#f5f4f1,#1a1d20);--wood:light-dark(#e8d3aa,#3b3022);--wood2:light-dark(#dcc293,#33291d);--asph:light-dark(#2b2e33,#3a3e45);--asph2:light-dark(#4a4e56,#5a5f68);--red:#d7191f;--redink:light-dark(#b8121a,#ff5a5f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Titillium Web",Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.small{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 24px;padding:20px max(4vw,16px) 14px;border-bottom:6px solid var(--red)}
+.top h1{font-size:clamp(28px,4vw,40px)}
+.top p{margin:4px 0 0;color:var(--mut);max-width:62ch}
+</style>
+<header class="top">
+  <div><h1>Generador de circuitos de slot</h1>
+  <p>Elige tu sistema de vía, indica qué piezas tienes y te propongo trazados cerrados que caben en tu mesa: simples, en 8 con cruce o con puente.</p></div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:400px minmax(0,1fr);gap:0;align-items:start}
+.side{background:var(--panel);border-right:1px solid var(--line);padding:18px max(2vw,16px) 28px;min-height:100%}
+.main{padding:18px max(3vw,16px) 40px;display:grid;gap:22px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.side{order:2;border-right:0;border-top:1px solid var(--line)}.main{order:1}}
+.side h2{font-size:20px;margin:6px 0 10px}
+.grp{font-weight:600;font-size:13px;color:var(--mut);margin:14px 0 4px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row svg{width:44px;height:36px}
+.row b{font-weight:600;display:block;line-height:1.2}
+.row .small{line-height:1.2}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.step button{width:40px;height:40px;border:0;background:none;font-size:20px;cursor:pointer;border-radius:10px}
+.step button:hover{background:var(--line)}
+.step input{width:40px;height:40px;border:0;background:none;text-align:center;font-size:16px;font-weight:600;-moz-appearance:textfield}
+.step input::-webkit-inner-spin-button{display:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.chip:hover{border-color:var(--ink)}
+.field{display:grid;grid-template-columns:minmax(0,1fr) 110px;align-items:center;gap:10px;padding:7px 0}
+.field input[type=number]{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:0 10px;font-size:16px;text-align:right}
+.check{display:flex;gap:10px;align-items:center;padding:8px 0;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--red)}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-size:15px;margin-right:8px;vertical-align:2px}
+.sys{display:grid;gap:8px}
+.sopt{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;cursor:pointer}
+.sopt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red)}
+.sopt b{display:block;line-height:1.25}
+.sopt .small{display:block;line-height:1.35}
+.sopt .how{display:none;margin-top:6px;color:var(--ink);font-size:14px;line-height:1.4}
+.sopt:has(input:checked){border:2px solid var(--red);padding:9px 11px}
+.sopt:has(input:checked) .how{display:block}
+.row{grid-template-columns:78px minmax(0,1fr) auto}
+.row svg{width:78px;height:58px}
+.row .note{display:block;font-size:13px;color:var(--redink);line-height:1.3}
+.mode{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:8px 0;cursor:pointer}
+.mode input{width:22px;height:22px;margin:0;accent-color:var(--red)}
+.mode.off{opacity:.55;cursor:not-allowed}
+.mode .small{display:block}
+.adv{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.adv summary{cursor:pointer;font-weight:600;min-height:32px}
+.go{width:100%;margin-top:14px;height:52px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 18px "Titillium Web",sans-serif;cursor:pointer}
+.go.stop{background:var(--asph)}
+.total{margin-top:10px}
+</style>
+
+<div class="wrap">
+<aside class="side" aria-label="Tu sistema, tus piezas y condiciones">
+  <h2><span class="num">1</span>Tu sistema de vía</h2>
+  <div id="sys" class="sys" role="radiogroup" aria-label="Sistema de vía"></div>
+
+  <h2 style="margin-top:22px"><span class="num">2</span>Tus piezas</h2>
+  <p class="small" style="margin:0 0 6px">Los dibujos están a escala entre sí y muestran la pieza vista desde arriba con su tipo de enganche.</p>
+  <div class="presets">
+    <button class="chip" data-p="ej">Inventario de ejemplo</button>
+    <button class="chip" data-p="set">Set de inicio típico</button>
+    <button class="chip" data-p="zero">Poner a cero</button>
+  </div>
+  <div id="inv"></div>
+  <p class="small total" id="tot"></p>
+
+  <h2 style="margin-top:22px"><span class="num">3</span>Qué circuitos buscar</h2>
+  <div id="modes"></div>
+
+  <h2 style="margin-top:22px"><span class="num">4</span>Condiciones</h2>
+  <label class="field"><span>Ancho de la mesa (cm)</span><input type="number" id="mw" min="80" max="2000" step="10" value="360"></label>
+  <label class="field"><span>Fondo de la mesa (cm)</span><input type="number" id="mh" min="80" max="2000" step="10" value="240"></label>
+  <label class="field"><span>Mínimo de piezas por circuito</span><input type="number" id="mn" min="4" max="200" value="10"></label>
+  <label class="field"><span>Holgura de encaje (mm)</span><input type="number" id="tol" min="1" max="20" value="5"></label>
+  <label class="check"><input type="checkbox" id="rt" checked><span>Permitir contracurvas (curvas a la derecha, eses y chicanes)</span></label>
+  <details class="adv"><summary>Ajustar medidas de este sistema</summary>
+    <p class="small">Radio al centro de la vía, en mm. Si mides tus curvas (del centro del círculo a la línea central entre los dos carriles) y no coinciden, corrígelas aquí.</p>
+    <div id="radii"></div>
+    <button class="chip" id="rreset" type="button">Volver a las medidas de referencia</button>
+  </details>
+  <button class="go" id="go">Generar circuitos</button>
+  <p class="small" id="prog" aria-live="polite"></p>
+</aside>
+
+<main class="main">
+<style>
+.plan{display:grid;gap:10px}
+.planhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px}
+.planhead h2{font-size:clamp(24px,3vw,32px)}
+.fig{position:relative;min-height:340px;height:min(62vh,560px);border-radius:14px;background:var(--panel);overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mut)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{border-top:3px solid var(--ink);padding-top:6px}
+.stat .v{font:700 clamp(22px,3vw,28px)/1.1 "Titillium Web",sans-serif;white-space:nowrap}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.fig{height:62vw;min-height:280px}}
+.piece:hover .hl,.piece.on .hl{stroke:var(--red);stroke-opacity:.55}
+</style>
+<section class="plan" aria-label="Plano del circuito">
+  <div class="planhead"><h2 id="ptitle">Buscando circuitos…</h2><span class="small" id="psub"></span></div>
+  <div class="fig" id="fig"><svg id="svg" role="img" aria-label="Plano del circuito seleccionado"></svg><div class="empty" id="empty" hidden></div></div>
+  <div class="stats" id="stats"></div>
+</section>
+
+<style>
+.galhead{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center}
+.galhead h2{font-size:22px}
+.sort{display:flex;flex-wrap:wrap;gap:6px}
+.sort .chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.card{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:8px;cursor:pointer;text-align:left;display:grid;gap:4px}
+.card:hover{border-color:var(--ink)}
+.card[aria-current=true]{border:2px solid var(--red);padding:7px}
+.card svg{width:100%;height:92px}
+.card span{font-size:13px;color:var(--mut);line-height:1.3}
+.card .tag{justify-self:start;font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;background:var(--panel);color:var(--ink)}
+.card .t-eight{background:#ffe1e2;color:#8c0d13}.card .t-bridge{background:#d7191f;color:#fff}
+.card b{font-size:14px}
+</style>
+<section aria-label="Circuitos encontrados">
+  <div class="galhead"><h2 id="galt">Circuitos encontrados</h2>
+  <div class="sort" id="sort">
+    <button class="chip" data-s="rec" aria-pressed="true">Recomendados</button>
+    <button class="chip" data-s="len" aria-pressed="false">Más largos</button>
+    <button class="chip" data-s="tec" aria-pressed="false">Más técnicos</button>
+    <button class="chip" data-s="cmp" aria-pressed="false">Más compactos</button>
+  </div></div>
+  <div class="gal" id="gal"></div>
+</section>
+
+<style>
+.build{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px}
+@media(max-width:760px){.build{grid-template-columns:minmax(0,1fr)}}
+.build h2{font-size:22px;margin-bottom:8px}
+ol.steps{margin:0;padding:0;list-style:none;columns:2 200px;column-gap:20px}
+ol.steps li{break-inside:avoid;display:flex;gap:10px;align-items:baseline;padding:5px 6px;border-bottom:1px solid var(--line);cursor:default;border-radius:6px}
+ol.steps li:hover,ol.steps li.on{background:var(--panel)}
+ol.steps .n{font:700 14px "Titillium Web",sans-serif;color:var(--redink);width:2.2em;text-align:right;flex:none}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mut);font-weight:600}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.copy{border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:40px;padding:0 14px;cursor:pointer;margin-bottom:10px}
+</style>
+<section class="build" id="build" hidden>
+  <div><h2>Orden de montaje</h2>
+    <button class="copy" id="copy">Copiar lista</button>
+    <p class="small" style="margin:0 0 8px">Empieza por la recta de salida (la bandera a cuadros del plano) y avanza en el sentido de la marcha. «Izq.» y «Der.» se refieren al sentido de la marcha.</p>
+    <ol class="steps" id="steps"></ol></div>
+  <div><h2>Piezas que usa</h2>
+    <table><thead><tr><th>Pieza</th><th class="r">Usa</th><th class="r">Tienes</th><th class="r">Sobran</th></tr></thead><tbody id="use"></tbody></table>
+    <p class="small" id="bnote" hidden>Puente: cada lado necesita una rampa de algo más de 1 m y un soporte bajo cada unión elevada; ve subiendo la altura de los soportes de forma gradual hasta el punto de cruce. Si tienes el puente elevado C8295 de Scalextric, sustituye con él el tramo superior.</p>
+    <p class="small">Medidas de referencia aproximadas, tomadas de fichas de producto y de mediciones de aficionados. Si tus piezas no encajan como en el plano, mide los radios y ajústalos en «Ajustar medidas».</p>
+  </div>
+</section>
+</main>
+</div>
+
+<script id="sysdata">
+// ---- Sistemas de vía. Radios al centro de la vía (mm), índices 0..3 = interior/R1 .. superexterior/R4 ----
+const SYSTEMS = [
+  {id: 'sport', name: 'Scalextric Sport / Digital / ARC', era: 'Hornby (Reino Unido) · 2001 a hoy', look: 'sport',
+    how: 'Vía negra con enganche a presión por pestañas. Las curvas llevan la marca R1, R2, R3 o R4 y las referencias empiezan por C8…',
+    R: [136, 292, 448, 604], ramp: 1100,
+    pieces: [
+      ['s1', 'Recta estándar', 'C8205', 'S', 350], ['s2', 'Media recta', 'C8207', 'S', 175], ['s4', 'Cuarto de recta', 'C8200', 'S', 87.5],
+      ['r1h', 'Curva R1 90° (horquilla)', 'C8201', 'C', 0, 4], ['r1', 'Curva R1 45°', 'C8202', 'C', 0, 2], ['r1s', 'Curva R1 22,5°', 'C8278', 'C', 0, 1],
+      ['r2', 'Curva R2 45°', 'C8206', 'C', 1, 2], ['r2s', 'Curva R2 22,5°', 'C8234', 'C', 1, 1],
+      ['r3', 'Curva R3 22,5°', 'C8204', 'C', 2, 1], ['r4', 'Curva R4 22,5°', 'C8235', 'C', 3, 1],
+      ['x', 'Cruce 90°', 'C8210', 'X', 409], ['sup', 'Soportes de elevación', 'C8226', 'P']
+    ]},
+  {id: 'classic', name: 'Scalextric Classic', era: 'Tri-ang / Hornby (Reino Unido) · años 60 a 2001', look: 'classic',
+    how: 'Vía negra de plástico rígido con enganche de anilla en los extremos. Se une a la vía Sport solo con la recta adaptadora C8222.',
+    R: [136, 292, 448, 604], ramp: 1100,
+    pieces: [
+      ['s1', 'Recta estándar', '', 'S', 350], ['s2', 'Media recta', '', 'S', 175], ['s4', 'Cuarto de recta', '', 'S', 87.5],
+      ['r1', 'Curva interior (radio 1) 45°', '', 'C', 0, 2], ['r2', 'Curva estándar 45°', 'C151 / PT51', 'C', 1, 2],
+      ['r3', 'Curva exterior 22,5°', '', 'C', 2, 1], ['r4', 'Curva exterior-exterior 22,5°', 'PT/84', 'C', 3, 1],
+      ['x', 'Cruce 90°', '', 'X', 350, 'Comprueba que cada brazo mide lo que una recta estándar'], ['sup', 'Soportes de elevación', '', 'P']
+    ]},
+  {id: 'exin', name: 'Exin Scalextric', era: 'España · 1962 a 1993', look: 'exin',
+    how: 'Vía negra fabricada en España con enganche metálico Exin. Las referencias van grabadas debajo: 3060 o PT/60 en las rectas, 3051 o PT/51 en la curva estándar.',
+    R: [136, 292, 448, 604], ramp: 1100,
+    pieces: [
+      ['s1', 'Recta estándar', '3060 · PT/60', 'S', 350], ['s2', 'Recta 175 mm', 'PT/59', 'S', 175], ['s4', 'Recta 87 mm', '', 'S', 87.5],
+      ['r1', 'Curva interior 45°', '', 'C', 0, 2], ['r2', 'Curva estándar 45°', '3051 · PT/51', 'C', 1, 2],
+      ['r3', 'Curva exterior 22,5°', '', 'C', 2, 1], ['r4', 'Curva superexterior 22,5°', 'PT/84', 'C', 3, 1],
+      ['x', 'Cruce 90°', '', 'X', 350, 'Comprueba que cada brazo mide lo que una recta estándar'], ['sup', 'Pilares del juego de puente', '', 'P']
+    ]},
+  {id: 'scx', name: 'SCX / Scalextric Original y Digital System', era: 'Tecnitoys y Scalextric España · 1993 a hoy', look: 'scx',
+    how: 'La recta estándar mide 360 mm en lugar de 350. La vía digital es gris con aspecto de asfalto; la analógica, negra.',
+    R: [146, 302, 458, 614], ramp: 1130,
+    pieces: [
+      ['s1', 'Recta estándar 360 mm', 'U10297X200 · 2000', 'S', 360], ['s2', 'Recta 180 mm', '', 'S', 180], ['s4', 'Recta 90 mm', '', 'S', 90],
+      ['sc', 'Recta de cierre', '', 'S', 80, 'Unos 80 mm, según mediciones de aficionados'],
+      ['r1', 'Curva interior 45°', '20110', 'C', 0, 2], ['r2', 'Curva estándar 45°', 'U10296X200 · B02001X200', 'C', 1, 2],
+      ['r3', 'Curva exterior 22,5°', '', 'C', 2, 1], ['r4', 'Curva superexterior 22,5°', '', 'C', 3, 1],
+      ['x', 'Cruce 90°', '', 'X', 360, 'Comprueba que cada brazo mide lo que una recta estándar'], ['sup', 'Pilares del juego de puente', '', 'P']
+    ]}
+];
+if (typeof module !== 'undefined') module.exports = {SYSTEMS};
+
+</script>
+<script id="eng">
+// ---- Motor de generación de circuitos (multi-sistema, cruces y puentes) ----
+const U = Math.PI / 8, TW = 156, CLR = 148;
+
+function buildTypes(sys, R) {
+  return sys.pieces.map(p => {
+    const t = {id: p[0], name: p[1], code: p[2], k: p[3]};
+    if (t.k === 'S' || t.k === 'X') t.len = p[4];
+    if (t.k === 'C') { t.ri = p[4]; t.r = R[p[4]]; t.u = p[5]; }
+    if (p[6]) t.note = p[6];
+    t.chord = t.k === 'C' ? 2 * t.r * Math.sin(t.u * U / 2) : (t.len || 0);
+    t.arc = t.k === 'C' ? t.r * t.u * U : (t.len || 0);
+    return t;
+  });
+}
+
+function place(p, t, d) {
+  const th = p.h * U, pts = [];
+  if (t.k !== 'C') {
+    const c = Math.cos(th), s = Math.sin(th), n = Math.max(1, Math.round(t.len / 45));
+    for (let i = 1; i <= n; i++) pts.push([p.x + c * t.len * i / n, p.y + s * t.len * i / n, t.len * i / n, th]);
+    return {x: p.x + c * t.len, y: p.y + s * t.len, h: p.h, pts};
+  }
+  const cx = p.x - t.r * Math.sin(th) * d, cy = p.y + t.r * Math.cos(th) * d, a = t.u * U * d;
+  const n = Math.max(2, Math.round(t.arc / 45));
+  for (let i = 1; i <= n; i++) { const b = th + a * i / n; pts.push([cx + t.r * Math.sin(b) * d, cy - t.r * Math.cos(b) * d, t.arc * i / n, b]); }
+  const e = pts[pts.length - 1];
+  return {x: e[0], y: e[1], h: ((p.h + t.u * d) % 16 + 16) % 16, pts};
+}
+
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return (s >>> 0) / 4294967296; }; }
+const angDiff = (a, b) => { let d = Math.abs(((a - b) % Math.PI + Math.PI) % Math.PI); return Math.min(d, Math.PI - d); };
+
+// Búsqueda en profundidad de un tramo desde c.start hasta c.end
+function walk(T, cnt, c, R) {
+  const seq = [], pts = [], ev = [];
+  let nodes = 0, res = null;
+  const E = c.end, eh = ((E.h % 16) + 16) % 16;
+  const idx = T.map((t, i) => i).filter(i => T[i].k === 'S' || T[i].k === 'C');
+  const byChord = idx.slice().sort((a, b) => T[b].chord - T[a].chord);
+  const byU = idx.filter(i => T[i].k === 'C').sort((a, b) => T[b].u - T[a].u);
+  const reach = k => { let s = 0; for (const i of byChord) { const m = Math.min(cnt[i], k); s += m * T[i].chord; k -= m; if (!k) break; } return s; };
+  const turn = k => { let s = 0; for (const i of byU) { const m = Math.min(cnt[i], k); s += m * T[i].u; k -= m; if (!k) break; } return s; };
+  const turnOK = (nT, k) => { const tk = turn(k); return c.turns.some(g => c.allowRight ? Math.abs(g - nT) <= tk : (g >= nT && g - nT <= tk)); };
+  const maxDim = Math.max(c.maxW, c.maxH);
+
+  function check(np, S, closing, total) {
+    const added = [];
+    for (const q of np.pts) {
+      const s1 = S + q[2], dEnd = Math.hypot(q[0] - E.x, q[1] - E.y), dSt = s1;
+      if (c.obs) for (const o of c.obs) { const dx = o[0] - q[0], dy = o[1] - q[1]; if (dx * dx + dy * dy < CLR * CLR) { if (dSt < 240 || dEnd < 240) continue; return null; } }
+      for (const p of pts) {
+        const dx = p[0] - q[0], dy = p[1] - q[1];
+        if (dx * dx + dy * dy >= CLR * CLR) continue;
+        const lin = s1 - p[2];
+        if (lin < 320) continue;
+        if (c.loop) { const cyc = closing ? Math.min(lin, total - lin) : p[2] + dEnd; if (cyc < 320) continue; }
+        if (!c.bridges) return null;
+        const all = ev.concat(added);
+        if (all.some(e => Math.abs(p[2] - e.a) < 520 && Math.abs(s1 - e.b) < 520)) continue;
+        if (all.length >= c.bridges || angDiff(p[3], q[3]) < Math.PI / 4) return null;
+        added.push({a: p[2], b: s1});
+      }
+    }
+    return added;
+  }
+
+  function rec(p, T0, S, box) {
+    if (res || ++nodes > c.budget) return;
+    const k = c.N - seq.length;
+    if (k <= 0) return;
+    const opts = [];
+    for (const i of idx) if (cnt[i] > 0) {
+      if (seq.length === 0 && c.firstS && (T[i].k !== 'S' || (c.firstS >= 0 && cnt[c.firstS] > 0 && i !== c.firstS))) continue;
+      if (T[i].k === 'S') opts.push([i, 0]);
+      else { opts.push([i, 1]); if (c.allowRight) opts.push([i, -1]); }
+    }
+    for (let a = opts.length - 1; a > 0; a--) { const b = Math.floor(R() * (a + 1)); [opts[a], opts[b]] = [opts[b], opts[a]]; }
+    if (seq.length && R() < 0.6) { const l = seq[seq.length - 1], j = opts.findIndex(x => x[0] === l[0] && x[1] === l[1]); if (j > 0) opts.unshift(opts.splice(j, 1)[0]); }
+    if (seq.length > 1) {
+      const ratio = Math.hypot(p.x - E.x, p.y - E.y) / (reach(k) + 1);
+      if (ratio > 0.35) {
+        const sc = opts.map(([i, d]) => { const e = place(p, T[i], d), tt = T0 + (T[i].k === 'C' ? T[i].u * d : 0); const g = c.turns.reduce((m, v) => Math.min(m, Math.abs(v - tt)), 99); return Math.hypot(e.x - E.x, e.y - E.y) + g * 40 * ratio + R() * 500 * (1 - ratio); });
+        const o2 = opts.map((_, j) => j).sort((a, b) => sc[a] - sc[b]).map(j => opts[j]); opts.length = 0; opts.push(...o2);
+      }
+    }
+    for (const [i, d] of opts) {
+      const t = T[i], np = place(p, t, d), nT = T0 + (t.k === 'C' ? t.u * d : 0);
+      if (nT > (c.tmax ?? Math.max(0, ...c.turns) + 4) || nT < (c.tmin ?? Math.min(0, ...c.turns) - 6)) continue;
+      cnt[i]--;
+      const k2 = k - 1, dist = Math.hypot(np.x - E.x, np.y - E.y);
+      let ok = dist <= reach(k2) + c.tol && turnOK(nT, k2), nb = box;
+      if (ok) {
+        nb = box.slice();
+        for (const q of np.pts) { if (q[0] < nb[0]) nb[0] = q[0]; if (q[0] > nb[1]) nb[1] = q[0]; if (q[1] < nb[2]) nb[2] = q[1]; if (q[1] > nb[3]) nb[3] = q[1]; }
+        if (nb[1] - nb[0] + TW > maxDim || nb[3] - nb[2] + TW > maxDim) ok = false;
+      }
+      let closes = ok && np.h === eh && dist <= c.tol && c.turns.includes(nT) && seq.length + 1 >= c.minN;
+      let added = null;
+      if (ok) { added = check(np, S, closes, S + t.arc); if (!added) ok = false; }
+      if (ok && closes && c.loop && c.bridges) { const nev = ev.length + added.length; if ((nT === 0) !== (nev % 2 === 1)) closes = false; }
+      if (ok) {
+        seq.push([i, d]); ev.push(...added);
+        const own = np.pts.map(q => [q[0], q[1], S + q[2], q[3]]);
+        if (closes) {
+          const w = nb[1] - nb[0] + TW, h = nb[3] - nb[2] + TW;
+          if ((w <= c.maxW && h <= c.maxH) || (w <= c.maxH && h <= c.maxW)) {
+            const allPts = pts.concat(own), total = S + t.arc;
+            const v = c.validate ? c.validate(seq, allPts, total, ev) : {};
+            if (v) res = Object.assign({seq: seq.slice(), len: total, w, h, pts: allPts, box: nb}, v);
+          }
+        } else {
+          pts.push(...own);
+          rec(np, nT, S + t.arc, nb);
+          pts.length -= own.length;
+        }
+        if (!res) { seq.pop(); ev.length -= added.length; }
+      }
+      cnt[i]++;
+      if (res || nodes > c.budget) return;
+    }
+  }
+  rec(c.start, 0, 0, c.box0 || [c.start.x, c.start.x, c.start.y - 0.001, c.start.y + 0.001]);
+  return res;
+}
+
+// Comprueba puentes: rampa a cada lado, el paso inferior fuera de cualquier zona elevada y soportes suficientes
+function bridgeCheck(T, seq, pts, total, nev, o) {
+  if (!nev) return {zones: [], supports: 0};
+  const cl = [];
+  for (let i = 0; i < pts.length; i++) for (let j = i + 1; j < pts.length; j++) {
+    const p = pts[i], q = pts[j], dx = p[0] - q[0], dy = p[1] - q[1];
+    if (dx * dx + dy * dy >= CLR * CLR) continue;
+    const lin = q[2] - p[2]; if (Math.min(lin, total - lin) < 320) continue;
+    let e = cl.find(e => Math.abs(e.a / e.n - p[2]) < 520 && Math.abs(e.b / e.n - q[2]) < 520);
+    if (!e) { e = {a: 0, b: 0, n: 0}; cl.push(e); }
+    e.a += p[2]; e.b += q[2]; e.n++;
+  }
+  if (cl.length !== nev || cl.length > 2) return null;
+  const ev = cl.map(e => [e.a / e.n, e.b / e.n]);
+  const cd = (a, b) => { const d = Math.abs(a - b) % total; return Math.min(d, total - d); };
+  const H = o.ramp, joints = []; let s = 0; for (const [i] of seq) { joints.push(s); s += T[i].arc; }
+  let best = null;
+  for (let m = 0; m < (1 << ev.length); m++) {
+    const up = ev.map((e, i) => e[(m >> i) & 1]), low = ev.map((e, i) => e[1 - ((m >> i) & 1)]);
+    if (low.some(l => up.some(u => cd(l, u) < H + 80))) continue;
+    const need = joints.filter(j => up.some(u => cd(j, u) < H - 20)).length;
+    if (need <= o.supports && (!best || need < best.supports)) best = {zones: up.map(u => [u - H, u + H]), supports: need, total};
+  }
+  return best;
+}
+
+function shapeKey(T, seq) {
+  const runs = [];
+  for (const [i, d] of seq) {
+    const t = T[i], key = t.k === 'C' ? (d > 0 ? 'L' : 'R') + t.r : t.k;
+    const amt = t.k === 'C' ? t.u : t.len;
+    if (t.k !== 'X' && runs.length && runs[runs.length - 1][0] === key) runs[runs.length - 1][1] += amt; else runs.push([key, amt]);
+  }
+  if (runs.length > 1 && runs[0][0] === runs[runs.length - 1][0] && runs[0][0] !== 'X') runs[0][1] += runs.pop()[1];
+  const toks = runs.map(r => r[0] + ':' + Math.round(r[1]));
+  let best = null;
+  for (const arr of [toks, toks.slice().reverse()]) for (let i = 0; i < arr.length; i++) { const k = arr.slice(i).concat(arr.slice(0, i)).join(','); if (best === null || k < best) best = k; }
+  return best;
+}
+
+// Un intento: mode 'loop' (simple o con puentes) u 'eight' (en 8 con cruce plano)
+function attempt(T, inv, o, seed, budget, mode) {
+  const R = rng(seed), cnt = inv.slice();
+  const tot = T.reduce((a, t, i) => a + (t.k === 'S' || t.k === 'C' ? cnt[i] : 0), 0);
+  const maxN = Math.min(o.maxN, tot), minN = Math.min(o.minN, maxN);
+  if (maxN < 4) return null;
+  const N = minN + Math.floor(R() * (maxN - minN + 1));
+  const base = {tol: mode === 'eight' ? o.tol * 0.8 : o.tol, allowRight: o.allowRight, maxW: o.maxW, maxH: o.maxH, budget};
+  if (mode === 'eight') {
+    const xi = T.findIndex(t => t.k === 'X'); if (xi < 0 || !cnt[xi]) return null;
+    const L = T[xi].len, h = L / 2, xs = [];
+    for (let v = -h; v <= h; v += 40) { xs.push([v, 0]); xs.push([0, v]); }
+    const NA = Math.max(3, Math.round(N * (0.3 + R() * 0.4)));
+    const A = walk(T, cnt, Object.assign({}, base, {start: {x: h, y: 0, h: 0}, end: {x: 0, y: -h, h: 4}, turns: [-12], N: NA, minN: 1, obs: xs, box0: [-h, h, -h, h], budget: budget * 0.5}), R);
+    if (!A) return null;
+    A.seq.forEach(([i]) => cnt[i]--);
+    const obs = xs.concat(A.pts.map(q => [q[0], q[1]]));
+    const B = walk(T, cnt, Object.assign({}, base, {start: {x: 0, y: h, h: 4}, end: {x: -h, y: 0, h: 0}, turns: [12], N: Math.max(3, N - NA), minN: Math.max(1, minN - 2 - A.seq.length), obs, box0: A.box}), R);
+    if (!B) return null;
+    const w = Math.max(A.box[1], B.box[1]) - Math.min(A.box[0], B.box[0]) + TW, hh = Math.max(A.box[3], B.box[3]) - Math.min(A.box[2], B.box[2]) + TW;
+    if (!((w <= o.maxW && hh <= o.maxH) || (w <= o.maxH && hh <= o.maxW))) return null;
+    return {mode, start: {x: -h, y: 0, h: 0}, seq: [[xi, 0]].concat(A.seq, [[xi, 0]], B.seq), len: 2 * L + A.len + B.len, w, h: hh, zones: [], supports: 0};
+  }
+  const si = T.findIndex(t => t.k === 'S'), pi = T.findIndex(t => t.k === 'P');
+  const sup = pi >= 0 ? cnt[pi] : 0, br = mode === 'bridge' ? 1 : 0;
+  if (br && sup < 4) return null;
+  const r = walk(T, cnt, Object.assign({}, base, {
+    start: {x: 0, y: 0, h: 0}, end: {x: 0, y: 0, h: 0}, turns: br ? [0] : [16], tmin: br ? -15 : undefined, tmax: br ? 15 : undefined, N, minN: Math.max(minN, N - 3), loop: true, firstS: si >= 0 ? si : 0, bridges: br,
+    validate: (seq, pts, total, ev) => br ? (ev.length ? bridgeCheck(T, seq, pts, total, ev.length, {ramp: o.ramp, supports: sup}) : null) : {zones: [], supports: 0}
+  }), R);
+  if (!r) return null;
+  return {mode, start: {x: 0, y: 0, h: 0}, seq: r.seq, len: r.len, w: r.w, h: r.h, zones: r.zones, supports: r.supports};
+}
+
+function trace(T, seq, start) {
+  let p = start, s = 0; const out = [];
+  for (const [i, d] of seq) { const t = T[i], e = place(p, t, d); out.push({t, d, p0: p, p1: e, s0: s, s1: s + t.arc}); s += t.arc; p = e; }
+  return out;
+}
+if (typeof module !== 'undefined') module.exports = {buildTypes, attempt, shapeKey, trace};
+
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const store = {get(k, d){try{const v = localStorage.getItem(k); return v ? JSON.parse(v) : d}catch(e){return d}}, set(k, v){try{localStorage.setItem(k, JSON.stringify(v))}catch(e){}}};
+const PRE = {
+  ej: {s1:8, s2:4, s4:2, r1:4, r2:10, r2s:4, r3:4, x:1, sup:16},
+  set: {s1:6, r2:8},
+  zero: {}
+};
+const st = store.get('slot2', {sys: 'sport', inv: {}, radii: {}});
+if (!SYSTEMS.some(s => s.id === st.sys)) st.sys = 'sport';
+const save = () => store.set('slot2', st);
+const sysObj = () => SYSTEMS.find(s => s.id === st.sys);
+const radii = () => (st.radii[st.sys] || sysObj().R).slice();
+const inv = () => st.inv[st.sys] || (st.inv[st.sys] = Object.assign({}, PRE.ej));
+let T = buildTypes(sysObj(), radii());
+const cfg = store.get('slot-cfg', {mw:360, mh:240, mn:10, tol:5, rt:true});
+['mw','mh','mn','tol'].forEach(k => $(k).value = cfg[k]); $('rt').checked = cfg.rt;
+const fmt = v => String(Math.round(v * 10) / 10).replace('.', ',');
+
+// ---- Selector de sistema ----
+function renderSys(){
+  $('sys').innerHTML = SYSTEMS.map(s => `<label class="sopt"><input type="radio" name="sys" value="${s.id}" ${s.id === st.sys ? 'checked' : ''}><span><b>${s.name}</b><span class="small">${s.era}</span><span class="how">${s.how}</span></span></label>`).join('');
+}
+$('sys').addEventListener('change', e => { st.sys = e.target.value; save(); T = buildTypes(sysObj(), radii()); renderAll(); });
+
+// ---- Dibujos de pieza (vista superior, misma escala para todo el sistema) ----
+const LOOK = {
+  sport: {body:'#232427', edge:'#e9e9e9', rail:'#b9bcc0'},
+  classic: {body:'#141414', edge:'#141414', rail:'#c9c2b4'},
+  exin: {body:'#1b1b1b', edge:'#1b1b1b', rail:'#d1c7ae'},
+  scx: {body:'#6d7076', edge:'#6d7076', rail:'#d9dade'}
+};
+function pieceImg(t, look){
+  const L = LOOK[look], sc = 0.16, W = 78, H = 58;
+  if (t.k === 'P') return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><rect x="31" y="12" width="16" height="38" rx="2" fill="#8a8d93"/><rect x="22" y="8" width="34" height="7" rx="2" fill="#5d6168"/><rect x="25" y="48" width="28" height="5" rx="2" fill="#5d6168"/></svg>`;
+  const th = 156 * sc, half = th / 2;
+  const conn = (x, y, ang) => {
+    const c = Math.cos(ang), s = Math.sin(ang), P = (a, b) => `${(x + a * c - b * s).toFixed(1)},${(y + a * s + b * c).toFixed(1)}`;
+    if (look === 'sport') return `<polygon points="${P(0,-4)} ${P(3.5,-3)} ${P(3.5,3)} ${P(0,4)}" fill="${L.body}"/>`;
+    if (look === 'scx') return `<rect x="${(x - 2).toFixed(1)}" y="${(y - 2).toFixed(1)}" width="4" height="4" fill="#3a3c40" transform="rotate(${ang * 180 / Math.PI} ${x} ${y})"/>`;
+    return [-1, 1].map(k => { const q = P(0, k * half * 0.55).split(','); return `<circle cx="${q[0]}" cy="${q[1]}" r="1.9" fill="none" stroke="#c8c8c8" stroke-width="1"/>`; }).join('');
+  };
+  if (t.k === 'S' || t.k === 'X'){
+    const l = Math.min(t.len * sc, 70), x0 = (W - l) / 2, y0 = H / 2 - half;
+    const strip = (rot) => `<g transform="rotate(${rot} ${W/2} ${H/2})"><rect x="${x0}" y="${y0}" width="${l}" height="${th}" fill="${L.body}"/><line x1="${x0}" y1="${y0 + 1}" x2="${x0 + l}" y2="${y0 + 1}" stroke="${L.edge}" stroke-width="1.2"/><line x1="${x0}" y1="${y0 + th - 1}" x2="${x0 + l}" y2="${y0 + th - 1}" stroke="${L.edge}" stroke-width="1.2"/>${[-1, 1].map(k => `<line x1="${x0}" y1="${H/2 + k * th / 4}" x2="${x0 + l}" y2="${H/2 + k * th / 4}" stroke="${L.rail}" stroke-width="1.6"/>`).join('')}</g>`;
+    if (t.k === 'X') return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${strip(0)}${strip(90)}</svg>`;
+    return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true">${strip(0)}${conn(x0 + l, H / 2, 0)}</svg>`;
+  }
+  const a = t.u * U, r = t.r * sc, ro = r + half, ri = Math.max(0.1, r - half);
+  const pts = [[ro, 0], [ri, 0], [ri * Math.cos(a), -ri * Math.sin(a)], [ro * Math.cos(a), -ro * Math.sin(a)]];
+  const xs = [], ys = []; for (let i = 0; i <= 12; i++){ const b = a * i / 12; for (const rr of [ri, ro]){ xs.push(rr * Math.cos(b)); ys.push(-rr * Math.sin(b)); } }
+  const mnx = Math.min(...xs), mxx = Math.max(...xs), mny = Math.min(...ys), mxy = Math.max(...ys);
+  const k = Math.min(1, (W - 6) / (mxx - mnx), (H - 6) / (mxy - mny));
+  const ox = (W - (mxx - mnx) * k) / 2 - mnx * k, oy = (H - (mxy - mny) * k) / 2 - mny * k;
+  const P = (x, y) => `${(ox + x * k).toFixed(1)} ${(oy + y * k).toFixed(1)}`;
+  const arc = rr => `M${P(rr, 0)}A${(rr * k).toFixed(1)} ${(rr * k).toFixed(1)} 0 0 0 ${P(rr * Math.cos(a), -rr * Math.sin(a))}`;
+  const body = `M${P(ro, 0)}L${P(ri, 0)}A${(ri * k).toFixed(1)} ${(ri * k).toFixed(1)} 0 0 0 ${P(ri * Math.cos(a), -ri * Math.sin(a))}L${P(ro * Math.cos(a), -ro * Math.sin(a))}A${(ro * k).toFixed(1)} ${(ro * k).toFixed(1)} 0 0 1 ${P(ro, 0)}Z`;
+  const ex = ox + r * Math.cos(a) * k, ey = oy - r * Math.sin(a) * k;
+  return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${body}" fill="${L.body}"/>${look === 'sport' ? `<path d="${arc(ri + 1)}" fill="none" stroke="${L.edge}" stroke-width="1.2"/><path d="${arc(ro - 1)}" fill="none" stroke="${L.edge}" stroke-width="1.2"/>` : ''}<path d="${arc(r - half / 2)}" fill="none" stroke="${L.rail}" stroke-width="1.6"/><path d="${arc(r + half / 2)}" fill="none" stroke="${L.rail}" stroke-width="1.6"/>${conn(ex, ey, -a - Math.PI / 2 + Math.PI)}</svg>`;
+}
+function spec(t){
+  if (t.k === 'S') return fmt(t.len) + ' mm';
+  if (t.k === 'X') return 'cada brazo ' + fmt(t.len) + ' mm';
+  if (t.k === 'P') return 'uno por cada unión elevada';
+  return fmt(t.u * 22.5) + '° · radio ' + Math.round(t.r) + ' mm';
+}
+function renderInv(){
+  const I = inv(), look = sysObj().look;
+  let h = '', g = '';
+  T.forEach(t => {
+    const gg = {S:'Rectas', C:'Curvas', X:'Cruces y puentes', P:'Cruces y puentes'}[t.k];
+    if (gg !== g){ h += `<div class="grp">${gg}</div>`; g = gg; }
+    h += `<div class="row">${pieceImg(t, look)}<div><b>${t.name}</b><span class="small">${t.code ? t.code + ' · ' : ''}${spec(t)}</span>${t.note ? `<span class="note">${t.note}</span>` : ''}</div>
+      <div class="step"><button data-d="-1" data-id="${t.id}" aria-label="Quitar ${t.name}">−</button><input type="number" min="0" max="99" value="${I[t.id] || 0}" data-id="${t.id}" aria-label="Cantidad de ${t.name}"><button data-d="1" data-id="${t.id}" aria-label="Añadir ${t.name}">+</button></div></div>`;
+  });
+  $('inv').innerHTML = h; renderTot(); renderModes();
+}
+function renderTot(){
+  const I = inv(), n = T.reduce((a, t) => a + (t.k === 'S' || t.k === 'C' ? (I[t.id] || 0) : 0), 0);
+  const deg = T.reduce((a, t) => a + (t.k === 'C' ? (I[t.id] || 0) * t.u * 22.5 : 0), 0);
+  $('tot').textContent = `${n} rectas y curvas · ${fmt(deg)}° de curva${deg < 360 ? ' (hacen falta al menos 360° para cerrar una vuelta)' : ''}`;
+}
+const MODES = [
+  {id:'loop', name:'Circuitos simples', d:'Óvalos y trazados de una sola vuelta, sin cruzarse.'},
+  {id:'eight', name:'En forma de 8 con cruce plano', d:'Los dos carriles se cruzan a nivel en la pieza de cruce.', need: I => (I.x || 0) >= 1, why:'Necesitas una pieza de cruce.'},
+  {id:'bridge', name:'En forma de 8 con puente', d:'Un tramo pasa por encima del otro, con rampa a cada lado.', need: I => (I.sup || 0) >= 4, why:'Necesitas soportes o pilares de elevación (al menos 4).'}
+];
+const modeOn = store.get('slot-modes', {loop:true, eight:true, bridge:true});
+function renderModes(){
+  const I = inv();
+  $('modes').innerHTML = MODES.map(m => { const can = !m.need || m.need(I); return `<label class="mode ${can ? '' : 'off'}"><input type="checkbox" data-m="${m.id}" ${can && modeOn[m.id] ? 'checked' : ''} ${can ? '' : 'disabled'}><span><b>${m.name}</b><span class="small">${can ? m.d : m.why}</span></span></label>`; }).join('');
+}
+$('modes').addEventListener('change', e => { const m = e.target.dataset.m; if (m){ modeOn[m] = e.target.checked; store.set('slot-modes', modeOn); } });
+function setCount(id, v){ inv()[id] = Math.max(0, Math.min(99, v)); save(); renderTot(); renderModes(); }
+$('inv').addEventListener('click', e => { const b = e.target.closest('button[data-d]'); if (!b) return; const id = b.dataset.id; setCount(id, (inv()[id] || 0) + +b.dataset.d); b.parentNode.querySelector('input').value = inv()[id]; });
+$('inv').addEventListener('input', e => { const i = e.target; if (i.dataset.id) setCount(i.dataset.id, parseInt(i.value) || 0); });
+document.querySelector('.presets').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; st.inv[st.sys] = Object.assign({}, PRE[b.dataset.p]); save(); renderInv(); });
+function renderRadii(){
+  const s = sysObj(), r = radii(), names = s.pieces.filter(p => p[3] === 'C');
+  const lab = i => { const p = names.find(p => p[4] === i); return p ? p[1].replace(/ \d.*$/, '').replace(/ \(.*\)/, '') : 'Radio ' + (i + 1); };
+  $('radii').innerHTML = r.map((v, i) => `<label class="field"><span>${lab(i)}</span><input type="number" min="50" max="2000" data-ri="${i}" value="${v}"></label>`).join('');
+}
+$('radii').addEventListener('change', e => { const i = e.target.dataset.ri; if (i === undefined) return; const r = radii(); r[+i] = Math.max(50, +e.target.value || r[+i]); st.radii[st.sys] = r; save(); T = buildTypes(sysObj(), r); renderInv(); });
+$('rreset').addEventListener('click', () => { delete st.radii[st.sys]; save(); T = buildTypes(sysObj(), radii()); renderRadii(); renderInv(); });
+
+// ---- Dibujo del plano ----
+const f = v => v.toFixed(1);
+function off(p, o){ const th = p.h * U; return [p.x - o * Math.sin(th), -(p.y + o * Math.cos(th))]; }
+function seg(s, o){
+  const a = off(s.p0, o), b = off(s.p1, o);
+  let d = `M${f(a[0])} ${f(a[1])}`;
+  if (s.t.k !== 'C') return d + `L${f(b[0])} ${f(b[1])}`;
+  const r = s.t.r - o * s.d;
+  return d + `A${f(r)} ${f(r)} 0 0 ${s.d > 0 ? 0 : 1} ${f(b[0])} ${f(b[1])}`;
+}
+function geom(c){
+  if (c.g) return c.g;
+  const tr = trace(c.T, c.seq, c.start);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  for (const s of tr){ for (const q of s.p1.pts.concat([[s.p0.x, s.p0.y]])){ x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, -q[1]); y1 = Math.max(y1, -q[1]); } }
+  const tot = c.len, cd = (a, b) => { const d = Math.abs(a - b) % tot; return Math.min(d, tot - d); };
+  const Z = (c.zones || []).map(z => ({m: (z[0] + z[1]) / 2, H: (z[1] - z[0]) / 2}));
+  tr.forEach(s => { s.up = Z.some(z => cd((s.s0 + s.s1) / 2, z.m) < z.H); s.sup = Z.some(z => cd(s.s0, z.m) < z.H - 20); });
+  return c.g = {tr, box:[x0 - 78, y0 - 78, x1 - x0 + 156, y1 - y0 + 156]};
+}
+function layer(list, shadow){
+  let h = '';
+  if (shadow) list.forEach(s => h += `<path d="${seg(s, 0)}" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="170" transform="translate(26 30)"/>`);
+  list.forEach(s => h += `<path d="${seg(s, 0)}" fill="none" stroke="${s.up ? 'var(--asph2)' : 'var(--asph)'}" stroke-width="156"/>`);
+  list.forEach(s => { if (s.t.k === 'C') for (const o of [74, -74]){ const p = seg(s, o); h += `<path d="${p}" fill="none" stroke="#fff" stroke-width="8"/><path d="${p}" fill="none" stroke="var(--red)" stroke-width="8" stroke-dasharray="22 22"/>`; } });
+  list.forEach(s => { for (const o of [39, -39]){ const p = seg(s, o); h += `<path d="${p}" fill="none" stroke="#a9adb3" stroke-width="7"/><path d="${p}" fill="none" stroke="#0d0e10" stroke-width="3"/>`; } });
+  list.forEach(s => { const a = off(s.p0, 78), b = off(s.p0, -78); h += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>`; });
+  return h;
+}
+function drawBig(c){
+  const svg = $('svg');
+  if (!c){ svg.innerHTML = ''; return; }
+  const {tr, box} = geom(c), pad = 160;
+  svg.setAttribute('viewBox', `${f(box[0] - pad)} ${f(box[1] - pad)} ${f(box[2] + 2 * pad)} ${f(box[3] + 2 * pad)}`);
+  let h = `<rect x="${f(box[0] - 60)}" y="${f(box[1] - 60)}" width="${f(box[2] + 120)}" height="${f(box[3] + 120)}" rx="40" fill="var(--wood)" stroke="var(--wood2)" stroke-width="8"/>`;
+  const ground = tr.filter(s => !s.up), up = tr.filter(s => s.up);
+  h += ground.map(s => `<path d="${seg(s, 0)}" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="170" transform="translate(10 12)"/>`).join('');
+  h += layer(ground, false);
+  if (up.length){
+    h += layer(up, true);
+    tr.forEach(s => { if (!s.sup) return; for (const o of [62, -62]){ const p = off(s.p0, o); h += `<rect x="${f(p[0] - 14)}" y="${f(p[1] - 14)}" width="28" height="28" rx="4" fill="var(--wood2)" stroke="#000" stroke-opacity=".5" stroke-width="3"/>`; } });
+  }
+  const x = tr.filter(s => s.t.k === 'X');
+  if (x.length){ const m = {x: (x[0].p0.x + x[0].p1.x) / 2, y: (x[0].p0.y + x[0].p1.y) / 2}; h += `<rect x="${f(m.x - 92)}" y="${f(-m.y - 92)}" width="184" height="184" fill="none" stroke="var(--red)" stroke-width="8" stroke-dasharray="20 14"/>`; }
+  const s0 = tr[0], st0 = s0.t.k === 'X' ? tr.find(s => s.t.k === 'S') || s0 : s0;
+  const mid = {x: st0.p0.x, y: st0.p0.y, h: st0.p0.h}, th = mid.h * U, cs = Math.cos(th), sn = Math.sin(th);
+  for (let i = 0; i < 8; i++) for (let j = 0; j < 2; j++){ const o = 78 - (i + 0.5) * 19.5, along = 40 + (j + 0.5) * 19.5; const cx = mid.x + cs * along - sn * o, cy = -(mid.y + sn * along + cs * o); h += `<rect x="${f(cx - 9.75)}" y="${f(cy - 9.75)}" width="19.5" height="19.5" fill="${(i + j) % 2 ? '#fff' : '#111'}" transform="rotate(${-mid.h * 22.5} ${f(cx)} ${f(cy)})"/>`; }
+  const ap = {x: mid.x + cs * 190, y: mid.y + sn * 190}, A = (a, b) => `${f(ap.x + cs * a - sn * b)} ${f(-(ap.y + sn * a + cs * b))}`;
+  h += `<path d="M${A(-26, 22)}L${A(14, 0)}L${A(-26, -22)}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>`;
+  tr.forEach((s, i) => { h += `<g class="piece" data-i="${i}"><path class="hl" d="${seg(s, 0)}" fill="none" stroke="transparent" stroke-width="156"><title>${i + 1} · ${label(s.t, s.d, s, i, tr)}</title></path></g>`; });
+  svg.innerHTML = h;
+}
+function label(t, d, s, i, tr){
+  let l = t.name + (t.k === 'C' ? (d > 0 ? ' · izq.' : ' · der.') : '');
+  if (t.k === 'X') l += tr.findIndex(q => q.t.k === 'X') === i ? ' (1.ª pasada)' : ' (2.ª pasada por la misma pieza)';
+  if (s && s.up) l += ' · elevada';
+  return l;
+}
+function thumb(c){
+  const {tr, box} = geom(c), p = 100;
+  return `<svg viewBox="${f(box[0] - p)} ${f(box[1] - p)} ${f(box[2] + 2 * p)} ${f(box[3] + 2 * p)}" aria-hidden="true">${tr.filter(s => !s.up).map(s => `<path d="${seg(s, 0)}" fill="none" stroke="var(--asph)" stroke-width="156"/>`).join('')}${tr.filter(s => s.up).map(s => `<path d="${seg(s, 0)}" fill="none" stroke="var(--bg)" stroke-width="200"/><path d="${seg(s, 0)}" fill="none" stroke="var(--red)" stroke-width="156"/>`).join('')}</svg>`;
+}
+
+// ---- Resultados ----
+let found = [], sel = null, sortBy = 'rec', worker = null, running = false, invAtRun = {}, runT = T;
+const m = v => (v / 1000).toFixed(2).replace('.', ',');
+const cm = v => Math.round(v / 10);
+const MNAME = {loop:'Simple', eight:'En 8 con cruce', bridge:'En 8 con puente'};
+function metrics(c){
+  let runs = 0, prev = '', maxS = 0, curS = 0;
+  c.seq.forEach(([i, d]) => { const t = c.T[i], k = t.k === 'C' ? (d > 0 ? 'L' : 'R') + t.r : 'S'; if (k !== prev && k !== 'S') runs++; prev = k; if (t.k !== 'C'){ curS += t.len; maxS = Math.max(maxS, curS); } else curS = 0; });
+  c.runs = runs; c.maxS = maxS; c.right = c.seq.filter(x => x[1] < 0).length;
+  c.score = c.len / 350 + maxS / 175 + Math.min(runs, 8) - Math.max(0, runs - 8) * 1.2 - Math.max(0, c.right - 4) + (c.mode !== 'loop' ? 6 : 0);
+}
+function sorted(){
+  const fn = {rec: (x, y) => y.score - x.score, len: (x, y) => y.len - x.len, tec: (x, y) => (y.runs + y.right) - (x.runs + x.right), cmp: (x, y) => x.w * x.h - y.w * y.h}[sortBy];
+  return found.slice().sort(fn);
+}
+function renderGal(){
+  const a = sorted();
+  $('galt').textContent = a.length ? `${a.length} circuito${a.length > 1 ? 's' : ''} encontrado${a.length > 1 ? 's' : ''}` : 'Circuitos encontrados';
+  $('gal').innerHTML = a.slice(0, 90).map(c => `<button class="card" data-k="${c.id}" aria-current="${c === sel}">${thumb(c)}<span class="tag t-${c.mode}">${MNAME[c.mode]}</span><b>${m(c.len)} m · ${c.seq.length - (c.mode === 'eight' ? 1 : 0)} piezas</b><span>${cm(c.w)} × ${cm(c.h)} cm</span></button>`).join('');
+}
+function select(c){
+  sel = c; drawBig(c); renderGal();
+  if (!c) return;
+  const g = geom(c), n = c.seq.length - (c.mode === 'eight' ? 1 : 0);
+  $('ptitle').textContent = `${MNAME[c.mode]}: ${m(c.len)} m con ${n} piezas`;
+  $('psub').textContent = c.mode === 'bridge' ? 'el tramo más claro, con soportes, va elevado' : c.mode === 'eight' ? 'los dos carriles miden lo mismo' : (c.right ? `incluye ${c.right} curva${c.right > 1 ? 's' : ''} a la derecha` : 'todas las curvas en el mismo sentido');
+  const s = [['Longitud por vuelta', m(c.len) + ' m'], ['Ocupa', cm(c.w) + ' × ' + cm(c.h) + ' cm'], ['Recta más larga', m(c.maxS) + ' m'], c.mode === 'bridge' ? ['Soportes necesarios', c.supports] : ['Tramos de curva', c.runs]];
+  $('stats').innerHTML = s.map(x => `<div class="stat"><div class="small">${x[0]}</div><div class="v">${x[1]}</div></div>`).join('');
+  $('steps').innerHTML = g.tr.map((p, k) => `<li data-i="${k}"><span class="n">${k + 1}</span><span>${label(p.t, p.d, p, k, g.tr)}${p.sup ? ' · soporte en el inicio' : ''}</span></li>`).join('');
+  const use = {}; c.seq.forEach(([i]) => use[i] = (use[i] || 0) + 1);
+  const xi = c.T.findIndex(t => t.k === 'X'); if (use[xi]) use[xi] = 1;
+  const pi = c.T.findIndex(t => t.k === 'P'); if (pi >= 0 && c.supports) use[pi] = c.supports;
+  $('use').innerHTML = c.T.map((t, i) => (invAtRun[t.id] || use[i]) ? `<tr><td>${t.name}</td><td class="r">${use[i] || 0}</td><td class="r">${invAtRun[t.id] || 0}</td><td class="r">${(invAtRun[t.id] || 0) - (use[i] || 0)}</td></tr>` : '').join('');
+  $('bnote').hidden = c.mode !== 'bridge';
+  $('build').hidden = false;
+}
+$('gal').addEventListener('click', e => { const b = e.target.closest('.card'); if (b) select(found.find(c => c.id === +b.dataset.k)); });
+$('sort').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; sortBy = b.dataset.s; document.querySelectorAll('#sort .chip').forEach(x => x.setAttribute('aria-pressed', x === b)); renderGal(); });
+function hl(i, on){ const g = $('svg').querySelector(`.piece[data-i="${i}"]`); if (g) g.classList.toggle('on', on); const li = $('steps').querySelector(`li[data-i="${i}"]`); if (li) li.classList.toggle('on', on); }
+for (const id of ['steps', 'svg']){
+  $(id).addEventListener('mouseover', e => { const el = e.target.closest('[data-i]'); if (el) hl(el.dataset.i, true); });
+  $(id).addEventListener('mouseout', e => { const el = e.target.closest('[data-i]'); if (el) hl(el.dataset.i, false); });
+}
+$('copy').addEventListener('click', async () => {
+  if (!sel) return;
+  const g = geom(sel);
+  const txt = `${sysObj().name} · ${MNAME[sel.mode]} de ${m(sel.len)} m (${cm(sel.w)} × ${cm(sel.h)} cm)\n` + g.tr.map((p, k) => `${k + 1}. ${label(p.t, p.d, p, k, g.tr)}${p.sup ? ' · soporte en el inicio' : ''}`).join('\n');
+  try { await navigator.clipboard.writeText(txt); $('copy').textContent = 'Copiada'; } catch (e) { $('copy').textContent = 'No se pudo copiar'; }
+  setTimeout(() => $('copy').textContent = 'Copiar lista', 1800);
+});
+
+// ---- Búsqueda en segundo plano ----
+const WCODE = $('sysdata').textContent + $('eng').textContent + `
+onmessage = e => { const {sys, R, inv, o, modes, seed, ms} = e.data; const S = SYSTEMS.find(s => s.id === sys), T = buildTypes(S, R);
+  const seen = new Set(); let n = 0, k = 0; const t0 = Date.now();
+  while (Date.now() - t0 < ms && k < 150){ const mode = modes[n % modes.length]; const r = attempt(T, inv, o, seed + (++n) * 104729, 2500, mode);
+    if (r){ const key = shapeKey(T, r.seq); if (!seen.has(key)){ seen.add(key); k++; postMessage({type:'found', r}); } }
+    if (n % 25 === 0) postMessage({type:'prog', n, t: Date.now() - t0}); }
+  postMessage({type:'done', n}); };`;
+let uid = 0, flushT = 0;
+function onFound(r){
+  r.id = ++uid; r.T = runT; metrics(r); found.push(r);
+  if (!flushT) flushT = setTimeout(() => { flushT = 0; if (!sel || (found.length <= 6 && sortBy === 'rec')) select(sorted()[0]); else renderGal(); }, 250);
+}
+function stop(msg){
+  running = false; if (worker){ worker.terminate(); worker = null; }
+  $('go').textContent = 'Generar circuitos'; $('go').classList.remove('stop');
+  $('prog').textContent = msg;
+  if (!found.length){
+    $('ptitle').textContent = 'Sin circuitos con estas piezas';
+    $('empty').hidden = false; $('build').hidden = true; drawBig(null);
+    $('empty').innerHTML = 'No he encontrado ningún trazado cerrado.<br>Prueba a añadir curvas (necesitas 360° en total), ampliar la mesa, bajar el mínimo de piezas o subir un poco la holgura.';
+  }
+}
+function run(){
+  if (running){ stop(`Detenido. ${found.length} circuitos.`); return; }
+  const c = {mw: +$('mw').value || 360, mh: +$('mh').value || 240, mn: +$('mn').value || 10, tol: +$('tol').value || 5, rt: $('rt').checked};
+  store.set('slot-cfg', c);
+  const I = inv(), arr = T.map(t => I[t.id] || 0), total = T.reduce((a, t, i) => a + (t.k === 'S' || t.k === 'C' ? arr[i] : 0), 0);
+  invAtRun = Object.assign({}, I); runT = T;
+  found = []; sel = null; $('gal').innerHTML = ''; $('build').hidden = true; $('empty').hidden = true; drawBig(null);
+  $('ptitle').textContent = 'Buscando circuitos…'; $('psub').textContent = ''; $('stats').innerHTML = '';
+  const modes = MODES.filter(md => modeOn[md.id] && (!md.need || md.need(I))).map(md => md.id);
+  const deg = T.reduce((a, t, i) => a + (t.k === 'C' ? arr[i] * t.u : 0), 0);
+  if (!modes.length){ stop('Marca al menos un tipo de circuito.'); return; }
+  if (deg < 16 || total < 4){ stop(''); return; }
+  const o = {minN: Math.min(c.mn, total), maxN: total, tol: c.tol, allowRight: c.rt, maxW: c.mw * 10, maxH: c.mh * 10, ramp: sysObj().ramp};
+  running = true; $('go').textContent = 'Detener búsqueda'; $('go').classList.add('stop');
+  const ms = 15000, seed = (Date.now() & 0xffffff) + 1, msg = {sys: st.sys, R: radii(), inv: arr, o, modes, seed, ms};
+  try {
+    worker = new Worker(URL.createObjectURL(new Blob([WCODE], {type: 'text/javascript'})));
+    worker.onmessage = e => { const d = e.data;
+      if (d.type === 'found') onFound(d.r);
+      else if (d.type === 'prog') $('prog').textContent = `Probadas ${d.n} combinaciones · ${found.length} circuitos · ${Math.round(d.t / 1000)} s de ${ms / 1000}`;
+      else stop(`Listo: ${found.length} circuitos distintos tras ${d.n} intentos. Pulsa otra vez para buscar más.`); };
+    worker.onerror = () => { worker = null; fallback(msg); };
+    worker.postMessage(msg);
+  } catch (e) { fallback(msg); }
+}
+function fallback(M){
+  const seen = new Set(); let n = 0; const t0 = Date.now();
+  (function chunk(){
+    if (!running) return;
+    const t1 = Date.now();
+    while (Date.now() - t1 < 60){ const r = attempt(runT, M.inv, M.o, M.seed + (++n) * 104729, 2500, M.modes[n % M.modes.length]); if (r){ const k = shapeKey(runT, r.seq); if (!seen.has(k)){ seen.add(k); onFound(r); } } }
+    $('prog').textContent = `Probadas ${n} combinaciones · ${found.length} circuitos`;
+    if (Date.now() - t0 < M.ms && found.length < 150) setTimeout(chunk, 0); else stop(`Listo: ${found.length} circuitos distintos.`);
+  })();
+}
+function renderAll(){ renderSys(); renderInv(); renderRadii(); }
+$('go').addEventListener('click', run);
+renderAll(); run();
+}
+
+</script>
+</body>
+</html>
