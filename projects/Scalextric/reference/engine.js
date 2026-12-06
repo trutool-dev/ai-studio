@@ -186,7 +186,7 @@ function attempt(T, inv, o, seed, budget, mode) {
     if (!((w <= o.maxW && hh <= o.maxH) || (w <= o.maxH && hh <= o.maxW))) return null;
     return {mode, start: {x: -h, y: 0, h: 0}, seq: [[xi, 0]].concat(A.seq, [[xi, 0]], B.seq), len: 2 * L + A.len + B.len, w, h: hh, zones: [], supports: 0};
   }
-  const si = T.findIndex(t => t.k === 'S'), pi = T.findIndex(t => t.k === 'P');
+  const si = T.findIndex((t, i) => t.k === 'S' && cnt[i] > 0), pi = T.findIndex(t => t.k === 'P');
   const sup = pi >= 0 ? cnt[pi] : 0, br = mode === 'bridge' ? 1 : 0;
   if (br && sup < 4) return null;
   const r = walk(T, cnt, Object.assign({}, base, {
