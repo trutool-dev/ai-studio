@@ -16,5 +16,5 @@ canonical and is not duplicated in `devops/`; `devops/DEPLOY.md` documents it.
 ## Consequences
 - CI/CD works with no copy drift.
 - Any other change outside `projects/Scalextric/` requires Antonio's approval.
-- Healthy's `ci.yml` still runs on Scalextric PRs (no path filter); fixing that is outside this exception
-  (open question §9.4 in `tasks.md`).
+- Resolved (approved by Antonio, 2026-12-06): healthy's `ci.yml` now has `paths: projects/healthy/**`, so it no
+  longer runs on Scalextric PRs. Every project gets its own path-filtered workflow (pattern in `devops/DEPLOY.md`).

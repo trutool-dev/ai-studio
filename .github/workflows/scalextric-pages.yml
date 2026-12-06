@@ -1,0 +1,166 @@
+# Despliegue de SlotCircuit (Scalextric) en GitHub Pages (DO-2, DO-4, ADR-006, ADR-007)
+# Copia canónica: no se duplica en projects/Scalextric/devops/ (ver devops/DEPLOY.md).
+#
+# Estrategia: rama gh-pages compartida por todos los proyectos del repo; este workflow
+# solo escribe la subcarpeta `scalextric/` (devops/scripts/publish-gh-pages.sh), así el
+# despliegue de otro proyecto nunca borra SlotCircuit. Pages → Source: «Deploy from a
+# branch» → gh-pages / (root). URL: https://trutool-dev.github.io/ai-studio/scalextric/
+
+name: Scalextric — Deploy Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "projects/Scalextric/**"
+      - ".github/workflows/scalextric-*.yml"
+  # Redeploy manual; elegir una rama o tag (p. ej. v0.1.0) para volver a una versión
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Un despliegue de Scalextric cada vez, sin cancelar el que está en curso. Los pushes de
+# otros proyectos a gh-pages se resuelven con reintentos en publish-gh-pages.sh (no se usa
+# un grupo común: GitHub descartaría despliegues pendientes de otros proyectos).
+concurrency:
+  group: pages-scalextric
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: "22"
+  VITE_BASE: /ai-studio/scalextric/
+  PAGES_DEST: scalextric
+  SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/scalextric/
+
+jobs:
+  # ── Requisito previo: tests unitarios ────────────────────────────────────────
+  unit-tests:
+    name: Tests unitarios (requisito)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            projects/Scalextric/frontend/package-lock.json
+            projects/Scalextric/tests/package-lock.json
+
+      - name: Instalar dependencias de frontend
+        working-directory: projects/Scalextric/frontend
+        run: npm ci
+
+      - name: Instalar dependencias de tests
+        working-directory: projects/Scalextric/tests
+        run: npm ci
+
+      - name: Tests unitarios
+        working-directory: projects/Scalextric/tests
+        run: npm run test:unit
+
+  # ── Build con la base de Pages ───────────────────────────────────────────────
+  build:
+    name: Build (VITE_BASE=/ai-studio/scalextric/)
+    runs-on: ubuntu-latest
+    needs: unit-tests
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: projects/Scalextric/frontend
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: projects/Scalextric/frontend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # Huella de la versión: el smoke test espera a que Pages sirva este SHA.
+      # Se escribe tras el build, así que el SW no la precarga (siempre se pide a red).
+      - name: Escribir build-info.json
+        run: |
+          printf '{"sha":"%s","ref":"%s","builtAt":"%s"}\n' \
+            "$GITHUB_SHA" "$GITHUB_REF_NAME" "$(date -u +%FT%TZ)" > dist/build-info.json
+
+      - name: Subir build
+        uses: actions/upload-artifact@v6
+        with:
+          name: scalextric-pages
+          path: projects/Scalextric/frontend/dist/
+          retention-days: 30
+
+  # ── Publicación en gh-pages/scalextric/ ──────────────────────────────────────
+  deploy:
+    name: Publicar en gh-pages/scalextric/
+    runs-on: ubuntu-latest
+    needs: build
+    timeout-minutes: 10
+    permissions:
+      contents: write   # push a la rama gh-pages
+    environment:
+      name: scalextric-pages
+      url: ${{ env.SITE_URL }}
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: projects/Scalextric/devops
+          persist-credentials: false
+
+      - name: Descargar build
+        uses: actions/download-artifact@v7
+        with:
+          name: scalextric-pages
+          path: site
+
+      - name: Publicar subcarpeta
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PAGES_SITE_TITLE: AI Studio
+        run: bash projects/Scalextric/devops/scripts/publish-gh-pages.sh site "$PAGES_DEST"
+
+  # ── Verificación post-despliegue (DO-4) ──────────────────────────────────────
+  verify:
+    name: Smoke + Lighthouse (móvil)
+    runs-on: ubuntu-latest
+    needs: deploy
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          sparse-checkout: projects/Scalextric/devops
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Smoke test (espera la versión nueva; manifest, iconos, sw.js)
+        run: bash projects/Scalextric/devops/scripts/smoke.sh "$SITE_URL" "$GITHUB_SHA"
+
+      - name: Lighthouse CI (Accesibilidad ≥ 0.9 bloquea; rendimiento informativo)
+        working-directory: projects/Scalextric/devops
+        run: npx --yes @lhci/cli@0.16.1 autorun --config=./lighthouserc.json --collect.url="$SITE_URL"
+
+      - name: Subir informes de Lighthouse
+        uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: scalextric-lighthouse
+          path: projects/Scalextric/devops/.lighthouseci/
+          retention-days: 30
+          if-no-files-found: ignore
