@@ -29,7 +29,11 @@ export function BuildScreen({ visible }: { visible: boolean }) {
   const n = g ? g.tr.length : 0;
   const step = entry ? Math.min(stepMap[entry.id] ?? 0, n) : 0;
   const done = !!entry && step >= n;
-  const go = useCallback((i: number) => { if (entry) setBuildStep(entry.id, Math.max(0, Math.min(n, i))); }, [entry, n, setBuildStep]);
+  const go = useCallback((i: number) => {
+    if (!entry) return;
+    useUi.getState().pickCurrent();
+    setBuildStep(entry.id, Math.max(0, Math.min(n, i)));
+  }, [entry, n, setBuildStep]);
 
   useWakeLock(visible && !!entry && !done);
 

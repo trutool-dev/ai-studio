@@ -25,10 +25,11 @@ function flush() {
   const found = ui.found.concat(pending);
   pending = [];
   useUi.setState({ found });
-  // Igual que la referencia: se elige el mejor mientras haya pocos resultados
+  // Se elige el mejor mientras haya pocos resultados, solo hasta la primera acción del usuario sobre un
+  // circuito (ui.userPicked); después los resultados solo llenan la galería. Sin circuito abierto se rellena.
   const st = useStore.getState();
   const cur = st.current;
-  if (!cur || (found.length <= 6 && ui.sort === 'rec')) {
+  if (!cur || (!ui.userPicked && found.length <= 6 && ui.sort === 'rec')) {
     const best = sortEntries(found, 'rec')[0];
     if (best) st.setCurrent(best.c);
   }
@@ -60,7 +61,7 @@ export function startSearch() {
   const my = ++token;
   pending = [];
   useUi.setState(s => ({
-    found: [], progress: null, status: '', searched: true, invAtRun: { ...I },
+    found: [], progress: null, status: '', searched: true, invAtRun: { ...I }, userPicked: false,
     sort: s.sort === 'saved' ? 'rec' : s.sort, running: false,
   }));
   st.setCurrent(null);

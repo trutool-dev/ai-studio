@@ -30,6 +30,11 @@ export interface UiState {
   systemsOpen: boolean;
   /** Pendiente de llevar el selector de sistema a la vista (lo pide la barra superior) */
   focusSystems: boolean;
+  /** El usuario ya actuó sobre un circuito en esta búsqueda (abrir tarjeta, ★, compartir, abrir Montar,
+   *  cambiar de paso): desde entonces los resultados nuevos solo llegan a la galería y no cambian el abierto */
+  userPicked: boolean;
+  /** Marca userPicked (lo llaman las acciones del usuario sobre el circuito) */
+  pickCurrent: () => void;
   setTab: (t: Tab) => void;
   setSort: (s: SortId) => void;
   showToast: (text: string) => void;
@@ -53,7 +58,10 @@ export const useUi = create<UiState>()(set => ({
   toast: null,
   systemsOpen: false,
   focusSystems: false,
-  setTab: tab => set({ tab }),
+  userPicked: false,
+  pickCurrent: () => set({ userPicked: true }),
+  // Abrir Montar cuenta como acción sobre el circuito: Montar nunca cambia de circuito por sí solo
+  setTab: tab => set(tab === 'build' ? { tab, userPicked: true } : { tab }),
   setSort: sort => set({ sort }),
   showToast: text => set({ toast: { id: ++toastSeq, text } }),
   hideToast: () => set({ toast: null }),

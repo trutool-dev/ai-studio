@@ -20,11 +20,13 @@ export function TopBar() {
 
   const onSave = () => {
     if (!entry) return;
+    useUi.getState().pickCurrent();
     toggleSaved(entry.c);
     showToast(saved ? 'Quitado de guardados' : 'Circuito guardado');
   };
   const onShare = async () => {
     if (!entry) return;
+    useUi.getState().pickCurrent();
     const s = SYSTEMS.find(x => x.id === entry.c.systemId) ?? sys;
     const r = await shareText('SlotCircuit · lista de montaje', buildListText(s, entry.c, entry.geom()));
     if (r === 'copied') showToast('Lista copiada');

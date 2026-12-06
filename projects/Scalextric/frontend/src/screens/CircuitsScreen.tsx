@@ -39,6 +39,7 @@ export function CircuitsScreen() {
 
   // Abrir un circuito de la galería: en móvil se vuelve arriba para ver el plano
   const open = (c: CircuitData) => {
+    useUi.getState().pickCurrent();
     setCurrent(c);
     const scroller = document.querySelector('.main-narrow');
     if (scroller) scroller.scrollTo({ top: 0, behavior: matchMedia(motion.reducedQuery).matches ? 'auto' : 'smooth' });
