@@ -10,8 +10,8 @@
   458,
   614
  ],
- "radii_status": "estimated",
- "radii_note": "Medición de aficionado (longitud de carril): estándar 20,0/26,5 cm; interior 14,0/7,0; exterior 16,0/19,5; superexterior 23,0/26,0. Son medidas aproximadas; mide tus curvas para ajustar.",
+ "radii_status": "conflict",
+ "radii_note": "Dos mediciones de aficionados no coinciden. La de slotdigital (longitud de carril: estándar 20,0/26,5 cm; interior 14,0/7,0; exterior 16,0/19,5; superexterior 23,0/26,0) da centros ≈ 134/296/452/624 mm. Los valores guardados (146/302/458/614) vienen de otra medición de foro (curva estándar de 224 mm interior a 380 mm exterior) cuya URL no se conservó durante la investigación. Hay que medir una pieza real para resolverlo; mientras, la app permite ajustar los radios.",
  "radii_sources": [
   "https://slotdigital.com/viewtopic.php?t=4834"
  ],
