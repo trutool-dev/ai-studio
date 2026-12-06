@@ -166,6 +166,9 @@ jobs:
       - name: Tests e2e
         if: steps.detect.outputs.present == 'true'
         working-directory: projects/Scalextric/tests
+        # Los e2e sirven la app en la raíz del servidor de pruebas: no usar la base de Pages
+        env:
+          VITE_BASE: /
         run: npm run test:e2e
 
       - name: Subir capturas e informe
