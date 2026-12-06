@@ -24,4 +24,4 @@ Cada pieza lleva `group` (track · special · elevation · border), `kind` (S re
 - Radios de Compact y confirmación del de Micro.
 - Sistemas no incluidos todavía por falta de datos: Super 124 (1968–1970), vías 4x4/rally, Micro anterior a 2019.
 
-Cualquier pieza que falte se puede añadir desde la app con «Añadir pieza personalizada».
+Cualquier pieza que falte se podrá añadir desde la app con «Añadir pieza personalizada» (previsto en el Hito 2).
