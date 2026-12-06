@@ -1,0 +1,132 @@
+/*
+ * Tokens de diseño — Scalextric (generador de circuitos de slot).
+ * Mismos valores que tokens.ts; scripts/check-tokens.ts verifica que no se separan.
+ * Tema: sigue al sistema por defecto; data-theme="light|dark" en <html> lo fuerza.
+ * light-dark() lo soportan Safari 17.5+ y Chrome 123+ (dentro del objetivo «dos últimos años»).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Marca (fija en ambos temas) */
+  --asphalt: #26282c;
+  --wood: #e8d3aa;
+  --race-red: #d7191f;
+  --white: #ffffff;
+
+  /* Interfaz */
+  --bg: light-dark(#ffffff, #121416);
+  --panel: light-dark(#f5f4f1, #1a1d20);
+  --ink: light-dark(#17191c, #ecebe7);
+  --mut: light-dark(#5d6168, #a3a7ad);
+  --line: light-dark(#dedbd4, #2c3035);              /* separadores decorativos */
+  --line-strong: light-dark(#80848b, #6b7078);       /* borde de controles (≥ 3:1) */
+  --red-ink: light-dark(#b8121a, #ff5a5f);           /* texto rojo AA */
+  --accent: light-dark(#d7191f, #ff5a5f);            /* foco, selección, indicador de pestaña */
+  --inverse-bg: light-dark(#26282c, #ecebe7);        /* detener, chip activo, aviso */
+  --inverse-ink: light-dark(#ffffff, #17191c);
+  --bar-bg: light-dark(#26282c, #1e2024);            /* barra superior */
+  --bar-ink: light-dark(#ffffff, #ecebe7);
+  --bar-mut: light-dark(#b9bcc0, #b9bcc0);
+  --tag-eight-bg: light-dark(#ffe1e2, #3d1517);
+  --tag-eight-ink: light-dark(#8c0d13, #ffb4b6);
+  --shadow-color: light-dark(rgb(23 25 28 / 0.18), rgb(0 0 0 / 0.6));
+
+  /* Plano y dibujos de pieza */
+  --wood2: light-dark(#dcc293, #33291d);             /* borde del tablero */
+  --asph: light-dark(#26282c, #3a3e45);              /* asfalto a nivel del suelo */
+  --asph2: light-dark(#4a4e56, #545860);             /* tramo elevado */
+  --plan-board: light-dark(#e8d3aa, #3b3022);
+  --plan-edge: light-dark(transparent, #9a9383);     /* borde de pista: solo en oscuro */
+  --plan-mark: light-dark(#d7191f, #ff5a5f);         /* marco del cruce plano */
+  --plan-highlight: light-dark(#e3242a, #ff5a5f);    /* pieza actual en Montar */
+  --plan-support: light-dark(#dcc293, #c9ae7e);
+  --thumb-track: light-dark(#26282c, #9aa0a8);       /* miniaturas de la galería */
+  --piece-outline: light-dark(transparent, #9096a0);
+  --piece-support: light-dark(#8a8d93, #9ea2a8);
+  --piece-support-cap: light-dark(#5d6168, #c3c6cb);
+
+  /* Espaciado */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Radios */
+  --radius-xs: 6px;     /* etiquetas */
+  --radius-sm: 10px;    /* inputs, contador, botones pequeños */
+  --radius-md: 12px;    /* botón principal, opción de sistema, tarjeta de galería */
+  --radius-lg: 14px;    /* marco del plano */
+  --radius-pill: 999px; /* chips */
+
+  /* Tipografía */
+  --font-title: "Titillium Web", Barlow, system-ui, sans-serif;
+  --font-body: Barlow, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fs-xs: 13px;
+  --fs-sm: 14px;
+  --fs-md: 16px;
+  --fs-lg: 18px;
+  --fs-xl: 20px;
+  --fs-2xl: 24px;
+  --fs-3xl: 32px;
+  --lh-tight: 1.1;
+  --lh-snug: 1.25;
+  --lh-body: 1.5;
+
+  /* Tamaños */
+  --touch-min: 44px;
+  --input-font: 16px;
+  --topbar-h: 48px;
+  --tabbar-h: 56px;
+  --build-btn-h: 56px;
+  --primary-btn-h: 52px;
+  --sidebar-w: 400px;
+  --piece-icon-w: 78px;
+  --piece-icon-h: 58px;
+  --focus-ring: 3px;
+  --focus-offset: 2px;
+
+  /* Safe areas (notch y barra de gestos; requiere viewport-fit=cover) */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --topbar-total: calc(var(--topbar-h) + var(--safe-top));
+  --tabbar-total: calc(var(--tabbar-h) + var(--safe-bottom));
+
+  /* Movimiento */
+  --dur-instant: 80ms;
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Capas */
+  --z-plan-controls: 10;
+  --z-topbar: 20;
+  --z-tabbar: 20;
+  --z-toast: 40;
+
+  --opacity-disabled: 0.55;
+  --shadow-float: 0 6px 20px var(--shadow-color);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+
+/* Sin animaciones: las duraciones pasan a 0 (no depender de transitionend) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0ms;
+    --dur-fast: 0ms;
+    --dur-base: 0ms;
+    --dur-slow: 0ms;
+  }
+}

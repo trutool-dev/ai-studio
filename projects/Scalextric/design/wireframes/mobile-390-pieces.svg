@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 844" width="660" height="844">
+<!-- Wireframe mobile-390-pieces: teléfono de 390 × 844 (iPhone 14) a la izquierda; anotaciones a la derecha, fuera de la pantalla.
+     Zonas rayadas = safe areas (notch arriba, barra de gestos abajo). Colores = tema claro de tokens.css. -->
+<defs>
+  <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <rect width="8" height="8" fill="none"/><line x1="0" y1="0" x2="0" y2="8" stroke="#ff00aa" stroke-opacity=".35" stroke-width="3"/></pattern>
+  <filter id="float" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#17191c" flood-opacity=".18"/></filter>
+</defs>
+<rect width="660" height="844" fill="#fbfaf8"/>
+<svg x="0" y="0" width="390" height="844" overflow="hidden">
+<rect width="390" height="844" fill="#ffffff"/>
+<rect x="0" y="0" width="390" height="47" rx="0" fill="#26282c" /><text x="24" y="32" font-family="Barlow, system-ui, sans-serif" font-size="15" font-weight="600" fill="#fff" text-anchor="start" >9:41</text><rect x="133.0" y="10" width="124" height="30" rx="15" fill="#000" />
+<rect x="0" y="47" width="390" height="48" rx="0" fill="#26282c" />
+<text x="16" y="69" font-family="'Titillium Web', Barlow, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="start" >Circuitos Slot</text>
+<text x="16" y="87" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="500" fill="#b9bcc0" text-anchor="start" >Sport / Digital / ARC ▾</text>
+<rect x="284" y="49" width="44" height="44" rx="10" fill="none" stroke="#ffffff33" stroke-width="1" />
+<text x="306" y="78" font-family="Barlow, system-ui, sans-serif" font-size="22" font-weight="400" fill="#fff" text-anchor="middle" >☆</text>
+<rect x="334" y="49" width="44" height="44" rx="10" fill="none" stroke="#ffffff33" stroke-width="1" />
+<path d="M356 61v16M349 67l7-7 7 7M346 73v9h20v-9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="95" width="390" height="4" rx="0" fill="#d7191f" />
+<text x="16" y="129" font-family="'Titillium Web', Barlow, sans-serif" font-size="20" font-weight="700" fill="#17191c" text-anchor="start" >Tu sistema de vía</text>
+<rect x="16" y="143" width="358" height="96" rx="12" fill="#ffffff" stroke="#d7191f" stroke-width="2" />
+<circle cx="38" cy="167" r="9" fill="none" stroke="#d7191f" stroke-width="2"/><circle cx="38" cy="167" r="5" fill="#d7191f"/>
+<text x="56" y="172" font-family="Barlow, system-ui, sans-serif" font-size="16" font-weight="600" fill="#17191c" text-anchor="start" >Scalextric Sport / Digital / ARC</text>
+<text x="56" y="192" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >Hornby (Reino Unido) · 2001 a hoy</text>
+<text x="56" y="214" font-family="Barlow, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17191c" text-anchor="start" >Vía negra, enganche a presión por pestañas.</text>
+<text x="56" y="231" font-family="Barlow, system-ui, sans-serif" font-size="14" font-weight="400" fill="#17191c" text-anchor="start" >Curvas marcadas R1 a R4.</text>
+<text x="16" y="267" font-family="Barlow, system-ui, sans-serif" font-size="15" font-weight="600" fill="#b8121a" text-anchor="start" >Otros 3 sistemas  ▾</text>
+<text x="16" y="316" font-family="'Titillium Web', Barlow, sans-serif" font-size="20" font-weight="700" fill="#17191c" text-anchor="start" >Tus piezas</text>
+<rect x="16" y="330" width="172" height="44" rx="22" fill="#ffffff" stroke="#80848b" stroke-width="1" /><text x="102.0" y="357" font-family="Barlow, system-ui, sans-serif" font-size="14" font-weight="500" fill="#17191c" text-anchor="middle" >Inventario de ejemplo</text>
+<rect x="196" y="330" width="150" height="44" rx="22" fill="#ffffff" stroke="#80848b" stroke-width="1" /><text x="271.0" y="357" font-family="Barlow, system-ui, sans-serif" font-size="14" font-weight="500" fill="#17191c" text-anchor="middle" >Set básico (óvalo)</text>
+<rect x="354" y="330" width="120" height="44" rx="22" fill="#ffffff" stroke="#80848b" stroke-width="1" /><text x="414.0" y="357" font-family="Barlow, system-ui, sans-serif" font-size="14" font-weight="500" fill="#17191c" text-anchor="middle" >Poner a cero</text>
+<text x="16" y="402" font-family="Barlow, system-ui, sans-serif" font-size="14" font-weight="600" fill="#5d6168" text-anchor="start" >Rectas</text>
+<rect x="22" y="432" width="66" height="25" rx="0" fill="#232427" /><path d="M22 433h66M22 456h66" stroke="#e9e9e9" stroke-width="1.2"/><path d="M22 438h66M22 450h66" stroke="#b9bcc0" stroke-width="1.6"/>
+<text x="102" y="438" font-family="Barlow, system-ui, sans-serif" font-size="16" font-weight="600" fill="#17191c" text-anchor="start" >Recta estándar</text>
+<text x="102" y="458" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >C8205 · 350 mm</text>
+<rect x="242" y="422" width="132" height="44" rx="10" fill="#ffffff" stroke="#80848b" stroke-width="1" /><text x="264" y="451" font-family="Barlow, system-ui, sans-serif" font-size="22" font-weight="500" fill="#17191c" text-anchor="middle" >−</text><line x1="286" y1="430" x2="286" y2="458" stroke="#dedbd4"/><text x="308" y="450" font-family="Barlow, system-ui, sans-serif" font-size="16" font-weight="600" fill="#17191c" text-anchor="middle" >8</text><line x1="330" y1="430" x2="330" y2="458" stroke="#dedbd4"/><text x="352" y="451" font-family="Barlow, system-ui, sans-serif" font-size="22" font-weight="500" fill="#17191c" text-anchor="middle" >+</text>
+<line x1="16" y1="480" x2="374" y2="480" stroke="#dedbd4"/>
+<rect x="41" y="505" width="28" height="25" rx="0" fill="#232427" /><path d="M41 511h28M41 523h28" stroke="#b9bcc0" stroke-width="1.6"/>
+<text x="102" y="511" font-family="Barlow, system-ui, sans-serif" font-size="16" font-weight="600" fill="#17191c" text-anchor="start" >Cuarto de recta</text>
+<text x="102" y="531" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >C8200 · 87,5 mm</text>
+<rect x="242" y="495" width="132" height="44" rx="10" fill="#ffffff" stroke="#80848b" stroke-width="1" /><text x="264" y="524" font-family="Barlow, system-ui, sans-serif" font-size="22" font-weight="500" fill="#17191c" text-anchor="middle" >−</text><line x1="286" y1="503" x2="286" y2="531" stroke="#dedbd4"/><text x="308" y="523" font-family="Barlow, system-ui, sans-serif" font-size="16" font-weight="600" fill="#17191c" text-anchor="middle" >2</text><line x1="330" y1="503" x2="330" y2="531" stroke="#dedbd4"/><text x="352" y="524" font-family="Barlow, system-ui, sans-serif" font-size="22" font-weight="500" fill="#17191c" text-anchor="middle" >+</text>
+<line x1="16" y1="553" x2="374" y2="553" stroke="#dedbd4"/>
+<text x="16" y="574" font-family="Barlow, system-ui, sans-serif" font-size="14" font-weight="600" fill="#5d6168" text-anchor="start" >Curvas</text>
+<path d="M82 639A56 56 0 0 0 65.6 599.4L48 617A31 31 0 0 1 57 639Z" fill="#232427"/><path d="M76 639A50 50 0 0 0 61.4 603.6M63 639A37 37 0 0 0 52.2 612.8" fill="none" stroke="#b9bcc0" stroke-width="1.6"/>
+<text x="102" y="610" font-family="Barlow, system-ui, sans-serif" font-size="16" font-weight="600" fill="#17191c" text-anchor="start" >Curva R2 45°</text>
+<text x="102" y="630" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >C8206 · radio 292 mm</text>
+<rect x="242" y="594" width="132" height="44" rx="10" fill="#ffffff" stroke="#80848b" stroke-width="1" /><text x="264" y="623" font-family="Barlow, system-ui, sans-serif" font-size="22" font-weight="500" fill="#17191c" text-anchor="middle" >−</text><line x1="286" y1="602" x2="286" y2="630" stroke="#dedbd4"/><text x="308" y="622" font-family="Barlow, system-ui, sans-serif" font-size="16" font-weight="600" fill="#17191c" text-anchor="middle" >8</text><line x1="330" y1="602" x2="330" y2="630" stroke="#dedbd4"/><text x="352" y="623" font-family="Barlow, system-ui, sans-serif" font-size="22" font-weight="500" fill="#17191c" text-anchor="middle" >+</text>
+<line x1="16" y1="652" x2="374" y2="652" stroke="#dedbd4"/>
+<rect x="0" y="658" width="390" height="96" rx="0" fill="#ffffff" /><line x1="0" y1="658" x2="390" y2="658" stroke="#dedbd4"/>
+<text x="16" y="680" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >26 rectas y curvas · 720° de curva</text>
+<rect x="16" y="692" width="358" height="52" rx="12" fill="#d7191f" /><text x="195" y="724" font-family="'Titillium Web', Barlow, sans-serif" font-size="18" font-weight="700" fill="#fff" text-anchor="middle" >Generar circuitos</text>
+<rect x="0" y="754" width="390" height="90" rx="0" fill="#f5f4f1" />
+<line x1="0" y1="754" x2="390" y2="754" stroke="#dedbd4"/>
+<rect x="24.0" y="754" width="82.0" height="3" rx="0" fill="#d7191f" />
+<rect x="51.0" y="766" width="28" height="14" rx="2" fill="none" stroke="#17191c" stroke-width="2" /><path d="M51.0 773h28" stroke="#17191c" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="65.0" y="799" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="700" fill="#17191c" text-anchor="middle" >Piezas</text>
+<rect x="180.0" y="764" width="30" height="18" rx="9" fill="none" stroke="#5d6168" stroke-width="2.5" />
+<text x="195.0" y="799" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="500" fill="#5d6168" text-anchor="middle" >Circuitos</text>
+<path d="M311.0 781h8v-6h8v-6h8v-6" fill="none" stroke="#5d6168" stroke-width="2.5" stroke-linejoin="round"/>
+<text x="325.0" y="799" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="500" fill="#5d6168" text-anchor="middle" >Montar</text>
+<rect x="0" y="810" width="390" height="34" rx="0" fill="#f5f4f1" /><rect x="128.0" y="831" width="134" height="5" rx="3" fill="#17191c" />
+<rect x="0" y="0" width="390" height="47" fill="url(#hatch)"/><rect x="0" y="810" width="390" height="34" fill="url(#hatch)"/>
+</svg>
+<rect x="0.5" y="0.5" width="389" height="843" fill="none" stroke="#80848b"/>
+<line x1="390" y1="0" x2="390" y2="844" stroke="#17191c" stroke-dasharray="4 4"/>
+<text x="394" y="836" font-family="Barlow, system-ui, sans-serif" font-size="12" font-weight="400" fill="#5d6168" text-anchor="start" >390 px</text>
+<line x1="402" y1="25" x2="408" y2="25" stroke="#b8121a" stroke-width="2"/>
+<text x="414" y="30" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="600" fill="#b8121a" text-anchor="start" >Safe area superior</text>
+<text x="414" y="47" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >La barra se extiende bajo el notch</text>
+<text x="414" y="64" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >(padding-top: --safe-top)</text>
+<line x1="402" y1="75" x2="408" y2="75" stroke="#b8121a" stroke-width="2"/>
+<text x="414" y="80" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="600" fill="#b8121a" text-anchor="start" >Barra superior 48 px</text>
+<text x="414" y="97" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >Nombre + sistema activo (toca →</text>
+<text x="414" y="114" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >cambiar). ☆ guardar, compartir: 44 px</text>
+<line x1="402" y1="145" x2="408" y2="145" stroke="#b8121a" stroke-width="2"/>
+<text x="414" y="150" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="600" fill="#b8121a" text-anchor="start" >Sistema elegido</text>
+<text x="414" y="167" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >Borde 2 px --accent; muestra</text>
+<text x="414" y="184" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >«cómo reconocerlo». El resto plegado</text>
+<line x1="402" y1="335" x2="408" y2="335" stroke="#b8121a" stroke-width="2"/>
+<text x="414" y="340" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="600" fill="#b8121a" text-anchor="start" >Presets: chips 44 px</text>
+<text x="414" y="357" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >Fila con scroll horizontal si no caben</text>
+<line x1="402" y1="425" x2="408" y2="425" stroke="#b8121a" stroke-width="2"/>
+<text x="414" y="430" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="600" fill="#b8121a" text-anchor="start" >Fila de inventario (72 px)</text>
+<text x="414" y="447" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >Dibujo 78 × 58 · nombre 16/600</text>
+<text x="414" y="464" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >ref + medida 13 --mut</text>
+<text x="414" y="481" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >Contador 132 × 44: − | input | +</text>
+<text x="414" y="498" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >cada parte ≥ 44 px; input 16 px</text>
+<line x1="402" y1="675" x2="408" y2="675" stroke="#b8121a" stroke-width="2"/>
+<text x="414" y="680" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="600" fill="#b8121a" text-anchor="start" >Generar: fijo sobre las pestañas</text>
+<text x="414" y="697" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >52 px, rojo, siempre a mano.</text>
+<text x="414" y="714" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >Al pulsar → pestaña Circuitos</text>
+<line x1="402" y1="767" x2="408" y2="767" stroke="#b8121a" stroke-width="2"/>
+<text x="414" y="772" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="600" fill="#b8121a" text-anchor="start" >Pestañas 56 px + --safe-bottom</text>
+<text x="414" y="789" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >Activa: texto --ink 700 +</text>
+<text x="414" y="806" font-family="Barlow, system-ui, sans-serif" font-size="13" font-weight="400" fill="#5d6168" text-anchor="start" >barra 3 px --accent arriba</text>
+</svg>
