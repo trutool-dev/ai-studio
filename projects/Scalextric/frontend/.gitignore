@@ -1,0 +1,6 @@
+node_modules
+dist
+dev-dist
+# Iconos generados por @vite-pwa/assets-generator (npm run icons)
+public/icons
+*.tsbuildinfo
