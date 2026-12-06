@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { TabBar } from './components/TabBar.tsx';
-import { Toast, UpdateToast } from './components/Toast.tsx';
 import { TopBar } from './components/TopBar.tsx';
 import { useMediaQuery } from './hooks/useMediaQuery.ts';
 import { BuildScreen } from './screens/BuildScreen.tsx';
@@ -47,8 +46,6 @@ export default function App() {
         </main>
       )}
       {!wide && <TabBar variant="bottom" tabs={['pieces', 'circuits', 'build']} active={tab} onSelect={setTab} />}
-      <Toast />
-      <UpdateToast />
     </div>
   );
 }

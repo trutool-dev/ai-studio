@@ -56,7 +56,7 @@ button:disabled { cursor: default; opacity: var(--opacity-disabled); }
   color: var(--bar-ink);
   border-bottom: 4px solid var(--race-red);
 }
-.topbar-title { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 4px 0; }
+.topbar-title { position: relative; align-self: stretch; flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 4px 0; }
 .topbar h1 { font-size: var(--fs-lg); line-height: 1.15; }
 .sys-btn {
   position: relative;
@@ -89,8 +89,9 @@ button:disabled { cursor: default; opacity: var(--opacity-disabled); }
   color: var(--bar-ink);
 }
 .bar-btn:active:not(:disabled) { transform: scale(0.96); }
-/* Estrella activa sobre la barra oscura (rojo claro: ≥ 3:1 contra --bar-bg en ambos temas) */
-.star-on { color: #ff5a5f; display: grid; }
+/* Estrella activa: la forma rellena (☆/★ en DESIGN.md) indica el estado; --bar-ink da ≥ 14:1 contra --bar-bg en
+   ambos temas. --accent se descartó: en claro (#d7191f) queda a 2,85:1 sobre la barra oscura. */
+.star-on { color: var(--bar-ink); display: grid; }
 
 /* Pestañas inferiores */
 .tabs-bottom {
@@ -499,32 +500,42 @@ table.use .r { text-align: right; font-variant-numeric: tabular-nums; width: 4.2
 .switch[aria-checked='true'] .switch-thumb { transform: translateX(16px); }
 
 /* ---------- Avisos ---------- */
-/* Desviación de DESIGN §2.5: los avisos van bajo la barra superior y no al pie, para no tapar
-   nunca los botones de la zona del pulgar (Generar, Siguiente). Los avisos simples no reciben toques. */
+/* Desviación de DESIGN §2.5: los avisos no van al pie (taparían Generar y Siguiente en la zona del pulgar)
+   ni flotan sobre el contenido. El aviso breve ocupa la columna del título de la barra superior durante
+   2,5 s y no recibe toques; la franja «Nueva versión» va en el flujo bajo la barra y empuja el contenido. */
+.top-area { position: relative; z-index: var(--z-topbar); }
 .toast-zone {
-  position: fixed;
-  left: 50%;
-  top: calc(var(--topbar-total) + 12px);
-  transform: translateX(-50%);
-  z-index: var(--z-toast);
-  width: max-content;
-  max-width: calc(100vw - 32px);
+  position: absolute;
+  inset: 0;
   pointer-events: none;
 }
-.toast-zone-update { top: calc(var(--topbar-total) + 12px + 60px); }
+/* Tapa por completo título y sistema mientras dura (fondo de la barra), sin salir de la columna del título */
 .toast {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
-  gap: var(--space-md);
-  padding: 12px var(--space-md);
-  border-radius: var(--radius-md);
+  background: var(--bar-bg);
+  color: var(--bar-ink);
+}
+.toast-text {
+  animation: toast-in var(--dur-fast) var(--ease-out);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-snug);
+}
+@keyframes toast-in { from { opacity: 0; } to { opacity: 1; } }
+.update-banner {
   background: var(--inverse-bg);
   color: var(--inverse-ink);
-  box-shadow: var(--shadow-float);
-  font-weight: var(--fw-medium);
-  pointer-events: none;
+  padding: 0 max(var(--space-xs), var(--safe-right)) 0 max(var(--space-md), var(--safe-left));
 }
-.toast-update { pointer-events: auto; padding-right: var(--space-xs); }
+.update-banner-inner { display: flex; align-items: center; gap: var(--space-xs); min-height: var(--touch-min); }
+.update-banner-text { flex: 1; font-size: var(--fs-sm); font-weight: var(--fw-medium); line-height: var(--lh-snug); }
 .toast-action, .toast-close {
   min-height: var(--touch-min);
   padding: 0 var(--space-sm);
