@@ -1,0 +1,355 @@
+{
+ "id": "scx",
+ "name": "SCX / Scalextric Original y Digital System",
+ "scale": "1:32",
+ "track_width_mm": 156,
+ "lane_spacing_mm": 78,
+ "radii_center_mm": [
+  146,
+  302,
+  458,
+  614
+ ],
+ "radii_status": "estimated",
+ "radii_note": "Medición de aficionado (longitud de carril): estándar 20,0/26,5 cm; interior 14,0/7,0; exterior 16,0/19,5; superexterior 23,0/26,0. Son medidas aproximadas; mide tus curvas para ajustar.",
+ "radii_sources": [
+  "https://slotdigital.com/viewtopic.php?t=4834"
+ ],
+ "pieces": [
+  {
+   "id": "s1",
+   "name": "Recta estándar 360 mm",
+   "refs": [
+    "U10297X200",
+    "SP-02.052",
+    "PT/3060"
+   ],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 360
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.u32-hobbies.com/tecnitoys-standard/6776-recta-scx-scalextric-u10297x200-recta-standard-360-mm-2-unidades-8436572910430.html",
+    "https://slotdigital.com/viewtopic.php?t=4834",
+    "https://www.todocoleccion.net/scalextric-pistas-circuitos/pistas-accesorios-scalextric~x245454405"
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "Recta 180 mm",
+   "refs": [
+    "SP-02.054"
+   ],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 180
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://slotdigital.com/viewtopic.php?t=4834",
+    "https://www.todocoleccion.net/scalextric-pistas-circuitos/pistas-accesorios-scalextric~x245454405"
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "Recta 90 mm",
+   "refs": [
+    "SP-02.013",
+    "20200"
+   ],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 90
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://slotdigital.com/viewtopic.php?t=4834",
+    "https://www.todocoleccion.net/scalextric-pistas-circuitos/pistas-accesorios-scalextric~x245454405"
+   ]
+  },
+  {
+   "id": "sc",
+   "name": "Recta de cierre 80 mm",
+   "refs": [
+    "B02013X200"
+   ],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 80
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://slotdigital.com/viewtopic.php?t=4834",
+    "https://slot4ever.com/collections/pistas-de-coches-scalextric",
+    "https://www.slideshare.net/slideshow/scalextric-catlogo-2013/26050878"
+   ]
+  },
+  {
+   "id": "r1",
+   "name": "Curva interior 45°",
+   "refs": [
+    "20110"
+   ],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 0,
+    "angle_deg": 45
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://slotdigital.com/viewtopic.php?t=4834"
+   ]
+  },
+  {
+   "id": "r2",
+   "name": "Curva estándar 45°",
+   "refs": [
+    "B02001X200",
+    "U10296X200",
+    "SP-02.010"
+   ],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 1,
+    "angle_deg": 45
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.slideshare.net/slideshow/scalextric-catlogo-2013/26050878",
+    "https://slot4ever.com/collections/pistas-de-coches-scalextric"
+   ]
+  },
+  {
+   "id": "r3",
+   "name": "Curva exterior 22,5°",
+   "refs": [],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 2,
+    "angle_deg": 22.5
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://slotdigital.com/viewtopic.php?t=4834",
+    "https://slot4ever.com/collections/pistas-de-coches-scalextric"
+   ]
+  },
+  {
+   "id": "r4",
+   "name": "Curva superexterior 22,5°",
+   "refs": [],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 3,
+    "angle_deg": 22.5
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://slotdigital.com/viewtopic.php?t=4834"
+   ]
+  },
+  {
+   "id": "bank",
+   "name": "Curva peraltada universal 15°",
+   "refs": [
+    "B02510X100",
+    "U10537X100"
+   ],
+   "group": "special",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 2,
+    "angle_deg": null,
+    "bank_deg": 15
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.slideshare.net/slideshow/scalextric-catlogo-2013/26050878",
+    "https://slot4ever.com/1769-banked-curve.html"
+   ],
+   "note": "Según el catálogo, recorrido equivalente a 11 curvas exteriores; incluye 9 soportes y vallas. Ángulo por pieza sin confirmar."
+  },
+  {
+   "id": "lc",
+   "name": "Recta de cambio de carril 360 mm",
+   "refs": [
+    "B08614X400"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 360
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.slideshare.net/slideshow/scalextric-catlogo-2013/26050878"
+   ]
+  },
+  {
+   "id": "lcc",
+   "name": "Cambio de pista en curva",
+   "refs": [
+    "25050"
+   ],
+   "group": "special",
+   "kind": "C",
+   "geometry": {
+    "radius_index": null,
+    "angle_deg": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.slideshare.net/slideshow/scalextric-catlogo-2013/26050878"
+   ]
+  },
+  {
+   "id": "xc",
+   "name": "Cruce en curva",
+   "refs": [
+    "SP-02.062"
+   ],
+   "group": "special",
+   "kind": "C",
+   "geometry": {
+    "radius_index": null,
+    "angle_deg": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://mitallerscalextric.blogspot.com/2017/07/pistas-cruce-en-curva-tecnitoys-ref-sp.html"
+   ]
+  },
+  {
+   "id": "x",
+   "name": "Cruce 90°",
+   "refs": [],
+   "group": "special",
+   "kind": "X",
+   "geometry": {
+    "length_mm": 360
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://slot4ever.com/collections/pistas-de-coches-scalextric"
+   ],
+   "note": "Comprueba que cada brazo mide lo que una recta estándar."
+  },
+  {
+   "id": "ch",
+   "name": "Chicane (recta + entrada + salida 360 mm)",
+   "refs": [],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 360
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.slideshare.net/slideshow/scalextric-catlogo-2013/26050878"
+   ]
+  },
+  {
+   "id": "gch",
+   "name": "Gran chicane 1,20 m",
+   "refs": [],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 1200
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.slotcars32.com/pistas-scalextric/"
+   ]
+  },
+  {
+   "id": "sdch",
+   "name": "Curva chicane superdeslizante",
+   "refs": [],
+   "group": "special",
+   "kind": "C",
+   "geometry": {
+    "radius_index": null,
+    "angle_deg": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.slotcars32.com/pistas-scalextric/"
+   ]
+  },
+  {
+   "id": "pc",
+   "name": "Pista de conexiones",
+   "refs": [
+    "SP-02.004"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 360
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://www.slideshare.net/slideshow/scalextric-catlogo-2013/26050878"
+   ]
+  },
+  {
+   "id": "sl",
+   "name": "Recta de un carril 360 mm",
+   "refs": [],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 360,
+    "single_lane": true
+   },
+   "engine": false,
+   "status": "verified",
+   "sources": [
+    "https://slot4ever.com/collections/pistas-de-coches-scalextric"
+   ]
+  },
+  {
+   "id": "bridge",
+   "name": "Puente completo / puente con luz",
+   "refs": [
+    "B02502S100"
+   ],
+   "group": "elevation",
+   "kind": "P",
+   "geometry": {},
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://www.slideshare.net/slideshow/scalextric-catlogo-2013/26050878",
+    "https://slot4ever.com/collections/pistas-de-coches-scalextric"
+   ]
+  }
+ ]
+}
