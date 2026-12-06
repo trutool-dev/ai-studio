@@ -567,13 +567,15 @@ se verifican en cada despliegue con DO-4.
 
 ## 9. Ambigüedades abiertas (no bloquean el Hito 1; decisión provisional entre paréntesis)
 
-1. **Nombre visible de la app**: «Scalextric» es marca registrada (Hornby/Scalextric España). ¿`name`/`short_name`
-   del manifest? (Provisional: «Circuitos Slot — generador» y mencionar los sistemas solo como compatibles.)
+1. ~~Nombre visible de la app~~ **Resuelto por Antonio (2026-12-06): «SlotCircuit»** para `name` y `short_name`
+   del manifest, título y cabecera. Los sistemas de vía se mencionan solo como compatibles.
 2. **GitHub Pages**: ¿el repo es público o el plan permite Pages en privado? ¿URL en subruta `/ai-studio/scalextric/`
    aceptable? (Provisional: sí, ADR-007.)
 3. **Rama de despliegue**: ¿solo `main` o también `develop` como staging? (Provisional: solo `main`.)
-4. **CI de healthy**: `.github/workflows/ci.yml` se dispara en todos los PR a `main`/`develop` sin filtro de rutas, así
-   que los PR de Scalextric ejecutarán los jobs de healthy. ¿Autoriza Antonio añadirle `paths`? (Fuera de esta carpeta.)
+4. ~~CI de healthy~~ **Resuelto por Antonio (2026-12-06): autorizado.** DevOps (DO-1) reorganiza la CI para que sirva
+   a cualquier proyecto: cada proyecto tiene su workflow con filtro `paths: projects/{p}/**`, y el `ci.yml` de healthy
+   recibe `paths: projects/healthy/**` (más los archivos raíz que le afecten) sin cambiar sus jobs.
+   Documentar el patrón en DEPLOY.md para futuros proyectos.
 5. **`.gitignore`** ignora `*_STATUS.md`: ¿`git add -f` o excepción `!projects/Scalextric/PROJECT_STATUS.md`?
 6. **Lighthouse PWA**: Lighthouse 12+ eliminó la categoría PWA; se propone medir instalabilidad con manifest + SW (TE-8/DO-4).
 7. **Alcance del puente en H1**: el motor de referencia admite un solo puente (`bridge` = un cruce elevado, rampa
@@ -581,4 +583,6 @@ se verifican en cada despliegue con DO-4.
 8. **Pieza personalizada (H2)**: ¿se admiten ángulos que no sean múltiplos de 22,5°? Exige cambiar la representación
    de rumbo del motor (más riesgo). (Provisional: solo múltiplos de 22,5° en H2.)
 9. **Preset «set»** de la referencia (`s1:6, r2:8`) no dice de qué set comercial es; en H1 se etiqueta «Set básico (óvalo)».
-10. **Datos en `data/`**: el requisito dice `data/`; se ubica en `docs/data/` por propiedad de carpetas (ADR-004).
+10. **Investigación (H2 y H5)**: **resuelto por Antonio**: la hace el coordinador (sesión con acceso web) y la
+    entrega con fuentes en `docs/data/`.
+11. **Datos en `data/`**: el requisito dice `data/`; se ubica en `docs/data/` por propiedad de carpetas (ADR-004).
