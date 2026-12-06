@@ -70,7 +70,7 @@ function walk(T, cnt, c, R) {
     if (k <= 0) return;
     const opts = [];
     for (const i of idx) if (cnt[i] > 0) {
-      if (seq.length === 0 && c.firstS && (T[i].k !== 'S' || (c.firstS >= 0 && cnt[c.firstS] > 0 && i !== c.firstS))) continue;
+      if (seq.length === 0 && c.firstS !== undefined && c.firstS >= 0 && (T[i].k !== 'S' || (c.firstS >= 0 && cnt[c.firstS] > 0 && i !== c.firstS))) continue;
       if (T[i].k === 'S') opts.push([i, 0]);
       else { opts.push([i, 1]); if (c.allowRight) opts.push([i, -1]); }
     }
@@ -190,7 +190,7 @@ function attempt(T, inv, o, seed, budget, mode) {
   const sup = pi >= 0 ? cnt[pi] : 0, br = mode === 'bridge' ? 1 : 0;
   if (br && sup < 4) return null;
   const r = walk(T, cnt, Object.assign({}, base, {
-    start: {x: 0, y: 0, h: 0}, end: {x: 0, y: 0, h: 0}, turns: br ? [0] : [16], tmin: br ? -15 : undefined, tmax: br ? 15 : undefined, N, minN: Math.max(minN, N - 3), loop: true, firstS: si >= 0 ? si : 0, bridges: br,
+    start: {x: 0, y: 0, h: 0}, end: {x: 0, y: 0, h: 0}, turns: br ? [0] : [16], tmin: br ? -15 : undefined, tmax: br ? 15 : undefined, N, minN: Math.max(minN, N - 3), loop: true, firstS: si, bridges: br,
     validate: (seq, pts, total, ev) => br ? (ev.length ? bridgeCheck(T, seq, pts, total, ev.length, {ramp: o.ramp, supports: sup}) : null) : {zones: [], supports: 0}
   }), R);
   if (!r) return null;

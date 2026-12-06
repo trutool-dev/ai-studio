@@ -40,7 +40,7 @@ export function attempt(T: TrackType[], inv: number[], o: GenOptions, seed: numb
   if (br && sup < 4) return null;
   const r = walk(T, cnt, Object.assign({}, base, {
     start: { x: 0, y: 0, h: 0 }, end: { x: 0, y: 0, h: 0 }, turns: br ? [0] : [16], tmin: br ? -15 : undefined, tmax: br ? 15 : undefined,
-    N, minN: Math.max(minN, N - 3), loop: true, firstS: si >= 0 ? si : 0, bridges: br,
+    N, minN: Math.max(minN, N - 3), loop: true, firstS: si, bridges: br,
     validate: ((seq, pts, total, ev) => br ? (ev.length ? bridgeCheck(T, seq, pts, total, ev.length, { ramp: o.ramp, supports: sup }) : null) : { zones: [], supports: 0 }) as WalkConfig['validate'],
   }) as WalkConfig, R);
   if (!r) return null;

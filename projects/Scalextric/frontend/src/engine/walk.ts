@@ -63,7 +63,7 @@ export function walk(T: TrackType[], cnt: number[], c: WalkConfig, R: () => numb
     const opts: [number, Dir][] = [];
     for (const i of idx) {
       if (cnt[i] > 0) {
-        if (seq.length === 0 && c.firstS && (T[i].k !== 'S' || (c.firstS >= 0 && cnt[c.firstS] > 0 && i !== c.firstS))) continue;
+        if (seq.length === 0 && c.firstS !== undefined && c.firstS >= 0 && (T[i].k !== 'S' || (c.firstS >= 0 && cnt[c.firstS] > 0 && i !== c.firstS))) continue;
         if (T[i].k === 'S') opts.push([i, 0]);
         else { opts.push([i, 1]); if (c.allowRight) opts.push([i, -1]); }
       }
