@@ -22,17 +22,18 @@ describe('TE-5 · criterio 1 con runSearch (FE-4)', () => {
   // Semillas fijas (la app usa una por hora). Se para en cuanto hay de los 3 tipos.
   it.each([1])('semilla %i: aparecen loop, eight y bridge antes de 15 s', seed => {
     const found: Circuit[] = [];
-    let stop = false, done = false;
-    const t0 = Date.now();
+    let stop = false, done = false, clock = 0, attempts = 0;
+    // Reloj simulado: cada intento cuesta MS_PER_ATTEMPT, la velocidad medida en un portátil de 2 núcleos
+    // (≈1155 intentos en 15 s). Así el test no depende de la CPU del runner de CI ni de la cobertura v8.
+    const MS_PER_ATTEMPT = 13;
     runSearch(req(seed), (e: SearchEvent) => {
       if (e.type === 'found') { found.push(e.r); if (allModes(found)) stop = true; }
       if (e.type === 'done') done = true;
-    }, { shouldStop: () => stop });
+    }, { now: () => clock, shouldStop: () => { attempts++; clock += MS_PER_ATTEMPT; return stop; } });
     expect(done).toBe(true);
-    // runSearch corta a los 15 s con su propio reloj: si los 3 tipos están, aparecieron dentro del plazo.
-    // (No se compara el tiempo de pared: con cobertura v8 o CPU compartida el motor va 2-3× más lento.)
+    // runSearch corta al llegar a 15 s de reloj simulado: si los 3 tipos están, aparecieron dentro del plazo.
     expect(found.map(c => c.mode)).toEqual(expect.arrayContaining(modes));
-    console.info(`TE-5: 3 tipos en ${Date.now() - t0} ms (${found.length} circuitos)`);
+    console.info(`TE-5: 3 tipos en ${attempts} intentos (${clock} ms simulados, ${found.length} circuitos)`);
   }, 20_000);
 
   it('runSearch encuentra exactamente lo mismo, en el mismo orden, que el bucle WCODE de la referencia', () => {
