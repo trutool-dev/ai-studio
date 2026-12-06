@@ -13,3 +13,5 @@ export { trace } from './trace.ts';
 import { attempt } from './attempt.ts';
 /** Alias semántico de attempt (misma firma: types, inventory, options, seed, budget, mode) */
 export const generate = attempt;
+export { metrics, type Metrics } from './metrics.ts';
+export { runSearch, SEARCH_MS, SEARCH_MAX_RESULTS, SEARCH_BUDGET, type SearchRequest, type SearchEvent, type SearchOptions } from './search.ts';

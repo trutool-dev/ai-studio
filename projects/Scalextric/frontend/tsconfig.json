@@ -1,10 +1,19 @@
 {
   "compilerOptions": {
     "target": "ES2022",
-    "lib": ["ES2022", "DOM", "DOM.Iterable", "WebWorker"],
+    "lib": [
+      "ES2022",
+      "DOM",
+      "DOM.Iterable",
+      "WebWorker"
+    ],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "types": ["vite/client", "node"],
+    "types": [
+      "vite/client",
+      "node",
+      "vite-plugin-pwa/react"
+    ],
     "jsx": "react-jsx",
     "strict": true,
     "noImplicitAny": true,
@@ -18,8 +27,15 @@
     "skipLibCheck": true,
     "noEmit": true,
     "paths": {
-      "@design/*": ["../design/*"]
+      "@design/*": [
+        "../design/*"
+      ]
     }
   },
-  "include": ["src", "vite.config.ts"]
+  "include": [
+    "src",
+    "vite.config.ts",
+    "pwa-assets.config.ts",
+    "scripts"
+  ]
 }
