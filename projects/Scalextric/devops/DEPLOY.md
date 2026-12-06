@@ -137,9 +137,8 @@ Lighthouse ≥ 12 ya no tiene categoría PWA (ni auditoría de instalabilidad). 
 
 Por orden:
 
-0. **Requisito previo (agentes/coordinador): commitear `projects/Scalextric/tests/`.** A 2026-12-06 la carpeta está
-   sin versionar. Sin ella, los jobs `unit-tests` de ambos workflows fallan (no existe
-   `tests/package-lock.json`), y como son requisito del despliegue, tampoco se publica.
+0. ~~Requisito previo: commitear `projects/Scalextric/tests/`.~~ Hecho en `67025c8` (2026-12-06); los jobs
+   `unit-tests` ya tienen `tests/package-lock.json`.
 1. **Confirmar que el repo puede tener Pages** (§9.2). Repo público: gratis. Repo privado: Pages exige plan
    de pago (Pro/Team/Enterprise), y en Enterprise el sitio puede ser privado.
 2. **Settings → Actions → General → Workflow permissions**: confirmar que los workflows pueden pedir escritura.
@@ -205,7 +204,7 @@ Los informes se escriben en `devops/.lighthouseci/` (ignorado por git).
 
 Contra `vite preview` en `http://localhost:4173/ai-studio/scalextric/`, en una copia limpia en `/tmp`:
 los archivos versionados del commit `3090764` de la rama `feat/scalextric-requirements` más la carpeta `tests/`
-(aún sin versionar) tal como estaba en disco, sin `node_modules`, con `npm ci` en ambos paquetes.
+(entonces aún sin versionar; hoy en `67025c8`) tal como estaba en disco, sin `node_modules`, con `npm ci` en ambos paquetes.
 
 - **Comandos de CI:** `typecheck`, `lint` y `build` con `VITE_BASE` correctos. `typecheck` de tests correcto.
   `test:coverage`: 11 archivos; 137 tests pasan y 1 es fallo esperado. Cobertura: líneas 97 %, ramas 92 %,
