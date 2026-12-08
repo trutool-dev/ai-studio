@@ -1,0 +1,384 @@
+{
+ "id": "exin",
+ "name": "Exin Scalextric",
+ "scale": "1:32",
+ "track_width_mm": 156,
+ "lane_spacing_mm": 78,
+ "radii_center_mm": [
+  136,
+  292,
+  448,
+  604
+ ],
+ "radii_status": "estimated",
+ "radii_note": "Mediciones de aficionados de longitud de carril (curva estándar 26,0/19,8 cm; interior 13,7/7,6; exterior 19,1/16,0; superexterior 25,2/22,1) dan centros ≈ 292/136/447/602 mm. 8 estándar o 8 interiores = 360°; 16 exteriores o 16 superexteriores = 360°.",
+ "radii_sources": [
+  "https://pasionslot.mforos.com/1554569/10955438-circuitos-compensados-scalextric-exin-conceptos-basicos/",
+  "https://slotadictos.mforos.com/21954/2262792-duda-sobre-los-distintos-tipos-de-curvas-scalextric/"
+ ],
+ "pieces": [
+  {
+   "id": "s1",
+   "name": "Recta estándar",
+   "refs": [
+    "3060",
+    "PT/60",
+    "3063",
+    "PT/63"
+   ],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 350
+   },
+   "engine": true,
+   "status": "conflict",
+   "sources": [
+    "https://mitallerscalextric.blogspot.com/2016/04/circuitos-scalextric-rc40-exin.html",
+    "https://slotadictos.mforos.com/21954/2262792-duda-sobre-los-distintos-tipos-de-curvas-scalextric/"
+   ],
+   "note": "Las fuentes no coinciden en la referencia (3060 frente a 3063)."
+  },
+  {
+   "id": "s2",
+   "name": "Recta 175 mm",
+   "refs": [
+    "3085",
+    "PT/59"
+   ],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 175
+   },
+   "engine": true,
+   "status": "conflict",
+   "sources": [
+    "https://www.todocoleccion.net/scalextric-pistas-circuitos/pistas-accesorios-scalextric~x245454405",
+    "https://slotadictos.mforos.com/21954/2262792-duda-sobre-los-distintos-tipos-de-curvas-scalextric/"
+   ],
+   "note": "Una lista de 1965 da PT-60 = 181/175 mm; otra fuente da 3085."
+  },
+  {
+   "id": "s4",
+   "name": "Recta 87 mm",
+   "refs": [
+    "3058",
+    "3059",
+    "PT/59"
+   ],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 87.5
+   },
+   "engine": true,
+   "status": "conflict",
+   "sources": [
+    "https://www.todocoleccion.net/scalextric-pistas-circuitos/pistas-accesorios-scalextric~x245454405",
+    "https://slotadictos.mforos.com/21954/2262792-duda-sobre-los-distintos-tipos-de-curvas-scalextric/"
+   ]
+  },
+  {
+   "id": "start",
+   "name": "Recta de salida",
+   "refs": [
+    "3025",
+    "PT/25"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 350
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://slotadictos.mforos.com/21954/2262792-duda-sobre-los-distintos-tipos-de-curvas-scalextric/"
+   ]
+  },
+  {
+   "id": "r1",
+   "name": "Curva interior 45°",
+   "refs": [],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 0,
+    "angle_deg": 45
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://pasionslot.mforos.com/1554569/10955438-circuitos-compensados-scalextric-exin-conceptos-basicos/"
+   ]
+  },
+  {
+   "id": "r2",
+   "name": "Curva estándar 45°",
+   "refs": [
+    "3051",
+    "PT/51"
+   ],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 1,
+    "angle_deg": 45
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://mitallerscalextric.blogspot.com/2016/01/pistas-curva-estandar-scalextric-ref.html",
+    "https://mitallerscalextric.blogspot.com/2016/04/circuitos-scalextric-rc40-exin.html"
+   ]
+  },
+  {
+   "id": "r3",
+   "name": "Curva exterior 22,5°",
+   "refs": [
+    "3052"
+   ],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 2,
+    "angle_deg": 22.5
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://pasionslot.mforos.com/1554569/10955438-circuitos-compensados-scalextric-exin-conceptos-basicos/",
+    "https://www.todocoleccion.net/scalextric-pistas-circuitos/pistas-accesorios-scalextric~x245454405"
+   ]
+  },
+  {
+   "id": "r4",
+   "name": "Curva superexterior 22,5°",
+   "refs": [
+    "PT/84"
+   ],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 3,
+    "angle_deg": 22.5
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://pasionslot.mforos.com/1554569/10955438-circuitos-compensados-scalextric-exin-conceptos-basicos/",
+    "https://slotadictos.mforos.com/21954/2262792-duda-sobre-los-distintos-tipos-de-curvas-scalextric/"
+   ]
+  },
+  {
+   "id": "sd2",
+   "name": "Curva superdeslizante estándar",
+   "refs": [],
+   "group": "special",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 1,
+    "angle_deg": 45
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://es.wikipedia.org/wiki/Scalextric"
+   ]
+  },
+  {
+   "id": "sd1",
+   "name": "Curva superdeslizante interior",
+   "refs": [],
+   "group": "special",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 0,
+    "angle_deg": 45
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://es.wikipedia.org/wiki/Scalextric"
+   ]
+  },
+  {
+   "id": "sracing",
+   "name": "Curva Super Racing",
+   "refs": [],
+   "group": "special",
+   "kind": "C",
+   "geometry": {
+    "radius_index": null,
+    "angle_deg": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://es.wikipedia.org/wiki/Scalextric",
+    "https://www.todocoleccion.net/scalextric-pistas-circuitos/pistas-accesorios-scalextric~x245454405"
+   ]
+  },
+  {
+   "id": "bank",
+   "name": "Curva peraltada",
+   "refs": [],
+   "group": "special",
+   "kind": "C",
+   "geometry": {
+    "radius_index": null,
+    "angle_deg": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://es.wikipedia.org/wiki/Scalextric"
+   ]
+  },
+  {
+   "id": "chicane",
+   "name": "Chicane",
+   "refs": [
+    "RP/82"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.todocoleccion.net/scalextric-pistas-circuitos/pistas-accesorios-scalextric~x245454405"
+   ]
+  },
+  {
+   "id": "gchicane",
+   "name": "Gran chicane",
+   "refs": [
+    "3076"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://mitallerscalextric.blogspot.com/2016/04/circuitos-scalextric-rc40-exin.html"
+   ]
+  },
+  {
+   "id": "chgc",
+   "name": "Cambio de pista en curva",
+   "refs": [],
+   "group": "special",
+   "kind": "C",
+   "geometry": {
+    "radius_index": null,
+    "angle_deg": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://es.wikipedia.org/wiki/Scalextric"
+   ]
+  },
+  {
+   "id": "lemans",
+   "name": "Salida Le Mans",
+   "refs": [],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://es.wikipedia.org/wiki/Scalextric"
+   ]
+  },
+  {
+   "id": "rasante",
+   "name": "Cambio de rasante",
+   "refs": [],
+   "group": "elevation",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://es.wikipedia.org/wiki/Scalextric"
+   ]
+  },
+  {
+   "id": "lap",
+   "name": "Cuentavueltas analógico",
+   "refs": [
+    "A-259"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://mitallerscalextric.blogspot.com/2016/04/circuitos-scalextric-rc40-exin.html"
+   ]
+  },
+  {
+   "id": "x",
+   "name": "Cruce 90°",
+   "refs": [],
+   "group": "special",
+   "kind": "X",
+   "geometry": {
+    "length_mm": 350
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://es.wikipedia.org/wiki/Scalextric"
+   ],
+   "note": "Comprueba que cada brazo mide lo que una recta estándar."
+  },
+  {
+   "id": "bridge",
+   "name": "Puente completo",
+   "refs": [
+    "PT/26"
+   ],
+   "group": "elevation",
+   "kind": "P",
+   "geometry": {},
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://slotadictos.mforos.com/21954/2262792-duda-sobre-los-distintos-tipos-de-curvas-scalextric/",
+    "https://es.wikipedia.org/wiki/Scalextric"
+   ]
+  },
+  {
+   "id": "peralte",
+   "name": "Placas de peralte regulable",
+   "refs": [
+    "A-264"
+   ],
+   "group": "elevation",
+   "kind": "P",
+   "geometry": {},
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://es.wikipedia.org/wiki/Scalextric"
+   ]
+  }
+ ]
+}

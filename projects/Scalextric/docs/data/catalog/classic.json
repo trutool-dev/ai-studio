@@ -1,0 +1,512 @@
+{
+ "id": "classic",
+ "name": "Scalextric Classic",
+ "scale": "1:32",
+ "track_width_mm": 156,
+ "lane_spacing_mm": 78,
+ "radii_center_mm": [
+  136,
+  292,
+  448,
+  604
+ ],
+ "radii_status": "verified",
+ "radii_note": "Misma geometría que Sport (tabla oficial de equivalencias Classic ↔ Sport).",
+ "radii_sources": [
+  "https://www.actionslotracing.co.uk/pages/useful-information-and-advice"
+ ],
+ "pieces": [
+  {
+   "id": "s1",
+   "name": "Recta estándar 350 mm",
+   "refs": [
+    "C160",
+    "PT60"
+   ],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 350
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips",
+    "http://www.scalextric-car.co.uk/Track/Track_Scalextric_Classic.htm"
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "Media recta 175 mm",
+   "refs": [
+    "C159",
+    "PT59"
+   ],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 175
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips",
+    "http://www.scalextric-car.co.uk/Track/Track_Scalextric_Classic.htm"
+   ]
+  },
+  {
+   "id": "s4",
+   "name": "Cuarto de recta 87,5 mm",
+   "refs": [
+    "C158",
+    "PT58"
+   ],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 87.5
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "s78",
+   "name": "Recta corta 78 mm",
+   "refs": [
+    "C157",
+    "PT57"
+   ],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 78
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "start",
+   "name": "Recta de salida",
+   "refs": [
+    "C8004",
+    "C168"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 350
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "r1",
+   "name": "Curva interior 45° (R1)",
+   "refs": [
+    "C152"
+   ],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 0,
+    "angle_deg": 45
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "r1h",
+   "name": "Curva interior doble 90° (R1)",
+   "refs": [
+    "C156",
+    "PT56"
+   ],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 0,
+    "angle_deg": 90
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "r1s",
+   "name": "Media curva interior 22,5° (R1)",
+   "refs": [
+    "PT55",
+    "C55"
+   ],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 0,
+    "angle_deg": 22.5
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips",
+    "https://www.slotforum.com/threads/scalextric-classic-track-including-chicanes-and-borders-free.150562/"
+   ]
+  },
+  {
+   "id": "r2",
+   "name": "Curva estándar 45° (R2)",
+   "refs": [
+    "C151",
+    "PT51"
+   ],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 1,
+    "angle_deg": 45
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips",
+    "http://www.scalextric-car.co.uk/Track/Track_Scalextric_Classic.htm"
+   ]
+  },
+  {
+   "id": "r2s",
+   "name": "Media curva estándar 22,5° (R2)",
+   "refs": [
+    "C154"
+   ],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 1,
+    "angle_deg": 22.5
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "r3",
+   "name": "Curva exterior 22,5° (R3)",
+   "refs": [
+    "C153"
+   ],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 2,
+    "angle_deg": 22.5
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "r4",
+   "name": "Curva exterior-exterior 22,5° (R4)",
+   "refs": [
+    "PT84"
+   ],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 3,
+    "angle_deg": 22.5
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "bank",
+   "name": "Curva peraltada",
+   "refs": [
+    "C187"
+   ],
+   "group": "special",
+   "kind": "C",
+   "geometry": {
+    "radius_index": null,
+    "angle_deg": null
+   },
+   "engine": false,
+   "status": "conflict",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips",
+    "http://www.scalextric-car.co.uk/Track/Track_Scalextric_Classic.htm"
+   ],
+   "note": "Una fuente indica 30° y otra 60° por pieza; radio sin confirmar. No se usa en el motor hasta medirla."
+  },
+  {
+   "id": "x",
+   "name": "Cruce",
+   "refs": [
+    "PT83"
+   ],
+   "group": "special",
+   "kind": "X",
+   "geometry": {
+    "length_mm": 350
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/useful-information-and-advice"
+   ],
+   "note": "Comprueba que cada brazo mide lo que una recta estándar."
+  },
+  {
+   "id": "chg",
+   "name": "Recta de cambio de carril (changeover)",
+   "refs": [
+    "C182"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 350
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/useful-information-and-advice"
+   ]
+  },
+  {
+   "id": "chs",
+   "name": "Chicane corta (entrada y salida)",
+   "refs": [
+    "C174"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.slotforum.com/threads/scalextric-classic-track-including-chicanes-and-borders-free.150562/"
+   ]
+  },
+  {
+   "id": "chl",
+   "name": "Chicane recta",
+   "refs": [
+    "C176"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.slotforum.com/threads/scalextric-classic-track-including-chicanes-and-borders-free.150562/"
+   ]
+  },
+  {
+   "id": "skid",
+   "name": "Chicane de derrape (skid chicane)",
+   "refs": [
+    "C8005",
+    "C178"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "lap",
+   "name": "Cuentavueltas",
+   "refs": [
+    "C277"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/useful-information-and-advice"
+   ]
+  },
+  {
+   "id": "hump",
+   "name": "Puente «hump back» (cambio de rasante)",
+   "refs": [
+    "C248"
+   ],
+   "group": "elevation",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "bridge_h",
+   "name": "Media recta de puente (184 mm)",
+   "refs": [
+    "C69"
+   ],
+   "group": "elevation",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 184
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://www.slotforum.com/threads/scalextric-classic-track-including-chicanes-and-borders-free.150562/"
+   ],
+   "note": "9 mm más larga que una media recta C159."
+  },
+  {
+   "id": "rough",
+   "name": "Recta de terreno irregular",
+   "refs": [
+    "C164"
+   ],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "sup",
+   "name": "Soportes de vía y puente",
+   "refs": [
+    "C710",
+    "C266"
+   ],
+   "group": "elevation",
+   "kind": "P",
+   "geometry": {},
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "bar",
+   "name": "Vallas",
+   "refs": [
+    "C274"
+   ],
+   "group": "border",
+   "kind": "B",
+   "geometry": {},
+   "engine": false,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "bd_s",
+   "name": "Bordes de recta",
+   "refs": [
+    "C186"
+   ],
+   "group": "border",
+   "kind": "B",
+   "geometry": {},
+   "engine": false,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "bd_r2",
+   "name": "Bordes curva estándar (exterior / interior)",
+   "refs": [
+    "C185",
+    "C198"
+   ],
+   "group": "border",
+   "kind": "B",
+   "geometry": {},
+   "engine": false,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "bd_r1",
+   "name": "Bordes curva interior (exterior / interior)",
+   "refs": [
+    "C906",
+    "C905"
+   ],
+   "group": "border",
+   "kind": "B",
+   "geometry": {},
+   "engine": false,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  },
+  {
+   "id": "bd_r3",
+   "name": "Bordes curva exterior",
+   "refs": [
+    "C907"
+   ],
+   "group": "border",
+   "kind": "B",
+   "geometry": {},
+   "engine": false,
+   "status": "verified",
+   "sources": [
+    "https://www.actionslotracing.co.uk/pages/advice-tips"
+   ]
+  }
+ ]
+}

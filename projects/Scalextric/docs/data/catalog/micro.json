@@ -1,0 +1,80 @@
+{
+ "id": "micro",
+ "name": "Micro Scalextric y My First Scalextric (2019 en adelante)",
+ "scale": "1:64",
+ "track_width_mm": 74.5,
+ "lane_spacing_mm": 37.6,
+ "radii_center_mm": [
+  223
+ ],
+ "radii_status": "estimated",
+ "radii_note": "Radio de curva medido con calibre por un aficionado (≈223 mm, no indica si es al centro). Las curvas son de 45° (8 por círculo).",
+ "radii_sources": [
+  "https://www.slotforum.com/threads/new-ho-track-system-micro-scalextric-2019.187273/"
+ ],
+ "pieces": [
+  {
+   "id": "s1",
+   "name": "Recta 150 mm",
+   "refs": [],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 150
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://uk.scalextric.com/products/micro-scalextric-track-extension-pack-straights-curves-g8045",
+    "https://www.slotforum.com/threads/new-ho-track-system-micro-scalextric-2019.187273/"
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "Recta 75 mm",
+   "refs": [],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 75
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://www.slotforum.com/threads/new-ho-track-system-micro-scalextric-2019.187273/"
+   ]
+  },
+  {
+   "id": "r1",
+   "name": "Curva 45°",
+   "refs": [],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 0,
+    "angle_deg": 45
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://uk.scalextric.com/products/micro-scalextric-track-extension-pack-straights-curves-g8045",
+    "https://www.slotforum.com/threads/new-ho-track-system-micro-scalextric-2019.187273/"
+   ]
+  },
+  {
+   "id": "loop",
+   "name": "Looping",
+   "refs": [],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.slotforum.com/threads/new-ho-track-system-micro-scalextric-2019.187273/"
+   ]
+  }
+ ]
+}

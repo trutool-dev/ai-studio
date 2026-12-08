@@ -3,6 +3,11 @@ name: CI
 on:
   pull_request:
     branches: [main, develop]
+    # Solo PRs que tocan healthy (o este workflow). Cada proyecto tiene su propio
+    # workflow filtrado por ruta: ver projects/Scalextric/devops/DEPLOY.md
+    paths:
+      - "projects/healthy/**"
+      - ".github/workflows/ci.yml"
 
 concurrency:
   group: ci-${{ github.ref }}

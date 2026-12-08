@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Icono maskable: fondo a sangre y motivo escalado al 80 % para quedar dentro del círculo seguro (r = 204,8) -->
+  <rect width="512" height="512" fill="#e8d3aa"/>
+  <g transform="translate(256 256) scale(0.8) translate(-256 -270)">
+    <path d="M146 446V236A110 110 0 0 1 366 236V446" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="112" transform="translate(6 8)"/>
+    <path d="M146 446V236A110 110 0 0 1 366 236V446" fill="none" stroke="#26282c" stroke-width="104"/>
+    <path d="M99 236A157 157 0 0 1 413 236" fill="none" stroke="#fff" stroke-width="10"/>
+    <path d="M99 236A157 157 0 0 1 413 236" fill="none" stroke="#d7191f" stroke-width="10" stroke-dasharray="16 16"/>
+    <path d="M193 236A63 63 0 0 1 319 236" fill="none" stroke="#fff" stroke-width="10"/>
+    <path d="M193 236A63 63 0 0 1 319 236" fill="none" stroke="#d7191f" stroke-width="10" stroke-dasharray="16 16"/>
+    <path d="M120 446V236A136 136 0 0 1 392 236V446" fill="none" stroke="#a9adb3" stroke-width="8"/>
+    <path d="M120 446V236A136 136 0 0 1 392 236V446" fill="none" stroke="#0d0e10" stroke-width="3.5"/>
+    <path d="M172 446V236A84 84 0 0 1 340 236V446" fill="none" stroke="#a9adb3" stroke-width="8"/>
+    <path d="M172 446V236A84 84 0 0 1 340 236V446" fill="none" stroke="#0d0e10" stroke-width="3.5"/>
+    <path d="M94 236h104M314 236h104" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+    <path d="M94 336h104M314 336h104" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+    <rect x="314" y="380" width="13" height="13" fill="#111"/>
+    <rect x="314" y="393" width="13" height="13" fill="#fff"/>
+    <rect x="327" y="380" width="13" height="13" fill="#fff"/>
+    <rect x="327" y="393" width="13" height="13" fill="#111"/>
+    <rect x="340" y="380" width="13" height="13" fill="#111"/>
+    <rect x="340" y="393" width="13" height="13" fill="#fff"/>
+    <rect x="353" y="380" width="13" height="13" fill="#fff"/>
+    <rect x="353" y="393" width="13" height="13" fill="#111"/>
+    <rect x="366" y="380" width="13" height="13" fill="#111"/>
+    <rect x="366" y="393" width="13" height="13" fill="#fff"/>
+    <rect x="379" y="380" width="13" height="13" fill="#fff"/>
+    <rect x="379" y="393" width="13" height="13" fill="#111"/>
+    <rect x="392" y="380" width="13" height="13" fill="#111"/>
+    <rect x="392" y="393" width="13" height="13" fill="#fff"/>
+    <rect x="405" y="380" width="13" height="13" fill="#fff"/>
+    <rect x="405" y="393" width="13" height="13" fill="#111"/>
+    <path d="M129 318L146 292L163 318" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

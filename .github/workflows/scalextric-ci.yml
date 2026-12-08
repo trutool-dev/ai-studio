@@ -1,0 +1,183 @@
+# CI de PR del proyecto Scalextric / SlotCircuit (DO-1, ADR-006)
+# Copia canónica: no se duplica en projects/Scalextric/devops/ (ver devops/DEPLOY.md).
+# Patrón del estudio: un workflow por proyecto, filtrado por `paths: projects/{p}/**`.
+
+name: Scalextric — CI
+
+on:
+  pull_request:
+    branches: [main, develop]
+    paths:
+      - "projects/Scalextric/**"
+      - ".github/workflows/scalextric-*.yml"
+  # Permite lanzarlo a mano desde la pestaña Actions
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: scalextric-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  # Subruta de GitHub Pages (ADR-007); el build de CI usa la misma que producción
+  VITE_BASE: /ai-studio/scalextric/
+
+jobs:
+  # ── Frontend: typecheck + lint + build ───────────────────────────────────────
+  frontend:
+    name: Frontend — typecheck + lint + build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    defaults:
+      run:
+        working-directory: projects/Scalextric/frontend
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: projects/Scalextric/frontend/package-lock.json
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build (VITE_BASE de Pages)
+        run: npm run build
+
+      # El build debe contener lo necesario para instalar la PWA bajo la subruta
+      - name: Comprobar artefactos PWA
+        run: |
+          test -f dist/index.html
+          test -f dist/manifest.webmanifest
+          test -f dist/sw.js
+          grep -q 'href="/ai-studio/scalextric/manifest.webmanifest"' dist/index.html
+
+      - name: Subir build
+        uses: actions/upload-artifact@v6
+        with:
+          name: scalextric-dist
+          path: projects/Scalextric/frontend/dist/
+          retention-days: 7
+
+  # ── Tests unitarios (Vitest) ─────────────────────────────────────────────────
+  # Los alias de Vitest leen frontend/src, que importa dependencias de frontend:
+  # hay que instalar ambos paquetes.
+  unit-tests:
+    name: Tests — typecheck + unit (Vitest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            projects/Scalextric/frontend/package-lock.json
+            projects/Scalextric/tests/package-lock.json
+
+      - name: Instalar dependencias de frontend
+        working-directory: projects/Scalextric/frontend
+        run: npm ci
+
+      - name: Instalar dependencias de tests
+        working-directory: projects/Scalextric/tests
+        run: npm ci
+
+      - name: Typecheck de tests
+        working-directory: projects/Scalextric/tests
+        run: npm run typecheck
+
+      - name: Tests unitarios con cobertura
+        working-directory: projects/Scalextric/tests
+        run: npm run test:coverage
+
+      - name: Subir cobertura
+        uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: scalextric-coverage
+          path: projects/Scalextric/tests/coverage/
+          retention-days: 7
+          if-no-files-found: ignore
+
+  # ── E2E (Playwright) ─────────────────────────────────────────────────────────
+  # Solo ejecuta los pasos cuando el agente tests haya entregado playwright.config.ts;
+  # mientras no exista, el job termina en verde con un aviso (hashFiles no está
+  # disponible en el `if` de job, por eso se comprueba en un paso).
+  e2e:
+    name: Tests — e2e (Playwright, Chromium)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: frontend
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Detectar configuración e2e
+        id: detect
+        run: |
+          if [ -f projects/Scalextric/tests/playwright.config.ts ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Sin playwright.config.ts en projects/Scalextric/tests: e2e omitido"
+          fi
+
+      - uses: actions/setup-node@v6
+        if: steps.detect.outputs.present == 'true'
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+          cache-dependency-path: |
+            projects/Scalextric/frontend/package-lock.json
+            projects/Scalextric/tests/package-lock.json
+
+      - name: Instalar dependencias de frontend
+        if: steps.detect.outputs.present == 'true'
+        working-directory: projects/Scalextric/frontend
+        run: npm ci
+
+      - name: Instalar dependencias de tests
+        if: steps.detect.outputs.present == 'true'
+        working-directory: projects/Scalextric/tests
+        run: npm ci
+
+      - name: Instalar Chromium de Playwright
+        if: steps.detect.outputs.present == 'true'
+        working-directory: projects/Scalextric/tests
+        run: npx playwright install --with-deps chromium
+
+      - name: Tests e2e
+        if: steps.detect.outputs.present == 'true'
+        working-directory: projects/Scalextric/tests
+        # Los e2e sirven la app en la raíz del servidor de pruebas: no usar la base de Pages
+        env:
+          VITE_BASE: /
+        run: npm run test:e2e
+
+      - name: Subir capturas e informe
+        uses: actions/upload-artifact@v6
+        if: always() && steps.detect.outputs.present == 'true'
+        with:
+          name: scalextric-e2e
+          path: |
+            projects/Scalextric/tests/test-results/
+            projects/Scalextric/tests/playwright-report/
+          retention-days: 7
+          if-no-files-found: ignore

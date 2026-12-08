@@ -1,0 +1,205 @@
+{
+ "id": "compact",
+ "name": "Scalextric Compact",
+ "scale": "1:43",
+ "track_width_mm": null,
+ "lane_spacing_mm": null,
+ "radii_center_mm": [
+  null,
+  null
+ ],
+ "radii_status": "missing",
+ "radii_note": "No se han encontrado radios publicados. Hasta que se midan, la app pide al usuario que los introduzca en «Ajustar medidas».",
+ "radii_sources": [],
+ "pieces": [
+  {
+   "id": "s1",
+   "name": "Recta 342 mm",
+   "refs": [],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 342
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://juguetesfantasia.com/producto/c10276x100/",
+    "https://interempresas.net/FeriaVirtual/Catalogos_y_documentos/367090/Catalogo-Scalextric-2021-V06.pdf"
+   ]
+  },
+  {
+   "id": "s2",
+   "name": "Recta 228 mm",
+   "refs": [],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 228
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://juguetesfantasia.com/producto/c10276x100/",
+    "https://interempresas.net/FeriaVirtual/Catalogos_y_documentos/367090/Catalogo-Scalextric-2021-V06.pdf"
+   ]
+  },
+  {
+   "id": "s3",
+   "name": "Recta 114 mm / pista de conexiones",
+   "refs": [],
+   "group": "track",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 114
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://slotadictos.mforos.com/26469/11296134-opciones-para-ampliar-dos-circuitos-de-scalextric-compact-a-escala-1-43/",
+    "https://interempresas.net/FeriaVirtual/Catalogos_y_documentos/367090/Catalogo-Scalextric-2021-V06.pdf"
+   ]
+  },
+  {
+   "id": "r1",
+   "name": "Curva estándar 90°",
+   "refs": [],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 0,
+    "angle_deg": 90
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://juguetesfantasia.com/producto/c10276x100/",
+    "https://interempresas.net/FeriaVirtual/Catalogos_y_documentos/367090/Catalogo-Scalextric-2021-V06.pdf"
+   ],
+   "note": "Radio pendiente de medir."
+  },
+  {
+   "id": "r1h",
+   "name": "Curva estándar 45°",
+   "refs": [],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 0,
+    "angle_deg": 45
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://slotadictos.mforos.com/26469/11296134-opciones-para-ampliar-dos-circuitos-de-scalextric-compact-a-escala-1-43/"
+   ],
+   "note": "Radio pendiente de medir."
+  },
+  {
+   "id": "r2",
+   "name": "Curva exterior 90°",
+   "refs": [],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 1,
+    "angle_deg": 90
+   },
+   "engine": true,
+   "status": "estimated",
+   "sources": [
+    "https://slotadictos.mforos.com/26469/11296134-opciones-para-ampliar-dos-circuitos-de-scalextric-compact-a-escala-1-43/"
+   ]
+  },
+  {
+   "id": "r2h",
+   "name": "Curva exterior 45°",
+   "refs": [],
+   "group": "track",
+   "kind": "C",
+   "geometry": {
+    "radius_index": 1,
+    "angle_deg": 45
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://interempresas.net/FeriaVirtual/Catalogos_y_documentos/367090/Catalogo-Scalextric-2021-V06.pdf"
+   ]
+  },
+  {
+   "id": "lc",
+   "name": "Cambio de pista 228 mm",
+   "refs": [],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": 228
+   },
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://slotadictos.mforos.com/26469/11296134-opciones-para-ampliar-dos-circuitos-de-scalextric-compact-a-escala-1-43/"
+   ]
+  },
+  {
+   "id": "x",
+   "name": "Recta de cruce",
+   "refs": [],
+   "group": "special",
+   "kind": "X",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://slotadictos.mforos.com/26469/11296134-opciones-para-ampliar-dos-circuitos-de-scalextric-compact-a-escala-1-43/",
+    "https://www.joaquimoslot.com/scalextric-compact-1-43-pistas-y-recambios-c-401"
+   ]
+  },
+  {
+   "id": "loop",
+   "name": "Doble looping",
+   "refs": [],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://www.joaquimoslot.com/scalextric-compact-1-43-pistas-y-recambios-c-401"
+   ]
+  },
+  {
+   "id": "sup",
+   "name": "Soportes de puente",
+   "refs": [],
+   "group": "elevation",
+   "kind": "P",
+   "geometry": {},
+   "engine": true,
+   "status": "verified",
+   "sources": [
+    "https://www.joaquimoslot.com/scalextric-compact-1-43-pistas-y-recambios-c-401"
+   ]
+  },
+  {
+   "id": "lap",
+   "name": "Cuentavueltas",
+   "refs": [],
+   "group": "special",
+   "kind": "S",
+   "geometry": {
+    "length_mm": null
+   },
+   "engine": false,
+   "status": "estimated",
+   "sources": [
+    "https://slotadictos.mforos.com/26469/11296134-opciones-para-ampliar-dos-circuitos-de-scalextric-compact-a-escala-1-43/"
+   ]
+  }
+ ]
+}
